@@ -1,0 +1,723 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{tikz}
+
+% ==============================================================================
+% IDENTITAS KELOMPOK (Silakan sesuaikan sebelum presentasi)
+% ==============================================================================
+\newcommand{\NomorKelompok}{Kelompok XX}
+\newcommand{\AnggotaSatu}{Nama Anggota 1 (NIM 1)}
+\newcommand{\AnggotaDua}{Nama Anggota 2 (NIM 2)}
+
+% ==============================================================================
+% TEMA & PALET WARNA ITB
+% ==============================================================================
+\definecolor{itbnavy}{RGB}{27,54,93}
+\definecolor{itbaccent}{RGB}{200,90,23}
+\definecolor{itbgreen}{RGB}{30,126,52}
+\definecolor{itbsoft}{RGB}{244,246,249}
+\definecolor{itbborder}{RGB}{210,218,228}
+\definecolor{itbtext}{RGB}{38,44,54}
+\definecolor{itbmute}{RGB}{100,110,125}
+
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=itbtext,bg=white}
+\setbeamercolor{structure}{fg=itbnavy}
+\setbeamercolor{frametitle}{fg=itbnavy,bg=white}
+\setbeamercolor{title}{fg=white,bg=itbnavy}
+\setbeamercolor{block title}{fg=white,bg=itbnavy}
+\setbeamercolor{block body}{fg=itbtext,bg=itbsoft}
+\setbeamercolor{alerted text}{fg=itbaccent}
+\setbeamercolor{itemize item}{fg=itbnavy}
+\setbeamercolor{itemize subitem}{fg=itbaccent}
+
+\setbeamertemplate{frametitle}{%
+  \vspace{0.18cm}%
+  \begin{beamercolorbox}[wd=\paperwidth,leftskip=0.6cm,rightskip=0.6cm]{frametitle}%
+    {\Large\bfseries\insertframetitle}%
+    \ifx\insertframesubtitle\@empty\else
+      \\[0.03cm]{\footnotesize\color{itbmute}\insertframesubtitle}%
+    \fi
+    \\[0.06cm]{\color{itbnavy}\rule{\dimexpr\paperwidth-1.2cm\relax}{0.9pt}}%
+  \end{beamercolorbox}%
+  \vspace{-0.15cm}%
+}
+
+\setbeamertemplate{footline}{
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.75\paperwidth,ht=2.4ex,dp=1.1ex,leftskip=0.6cm]{author in head/foot}%
+      \scriptsize\color{itbmute}TI 4006 -- Tugas 2 (\NomorKelompok): Perbandingan DE, PSO, dan jDE
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.25\paperwidth,ht=2.4ex,dp=1.1ex,right,rightskip=0.6cm]{date in head/foot}%
+      \scriptsize\color{itbmute}\textbf{\insertframenumber{} / \inserttotalframenumber}
+    \end{beamercolorbox}%
+  }%
+  \vskip0pt%
+}
+
+\newcommand{\pill}[2]{%
+  \tikz[baseline=(char.base)]{\node[fill=#1,text=white,rounded corners=2pt,inner xsep=4pt,inner ysep=1.5pt,font=\scriptsize\bfseries] (char) {#2};}%
+}
+
+\newcommand{\codebox}[2]{%
+  \begin{tikzpicture}
+    \node[draw=itbborder,fill=itbsoft,rounded corners=3pt,inner sep=6pt,text width=#1,align=left] (box) {%
+      {\scriptsize\bfseries\color{itbnavy}#2}%
+    };
+  \end{tikzpicture}%
+}
+
+\title{Perbandingan Differential Evolution, Particle Swarm Optimization, dan jDE}
+\subtitle{Evaluasi pada Empat Fungsi Benchmark dan Kasus Kebijakan Persediaan \texorpdfstring{$(Q, r)$}{(Q, r)} Berkendala}
+\author{\NomorKelompok: \AnggotaSatu{} \& \AnggotaDua}
+\institute{TI 4006 -- Algoritma Optimisasi dan Metaheuristik \\ Teknik Industri, Institut Teknologi Bandung}
+\date{Minggu 16 -- Presentasi Tugas 2}
+
+\begin{document}
+
+% ==============================================================================
+% SLIDE 1: JUDUL
+% ==============================================================================
+{
+\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[itbnavy] (current page.north west) rectangle ([yshift=-4.75cm]current page.north east);
+    \fill[itbaccent] ([yshift=-4.75cm]current page.north west) rectangle ([yshift=-4.88cm]current page.north east);
+  \end{tikzpicture}
+  \vspace{0.55cm}
+  \begin{minipage}{0.92\textwidth}
+    {\scriptsize\color{white!80}\bfseries TI 4006 -- ALGORITMA OPTIMISASI DAN METAHEURISTIK \quad|\quad TUGAS 2 (KELOMPOK)}\\[0.35cm]
+    {\LARGE\bfseries\color{white} Perbandingan Differential Evolution, Particle Swarm Optimization, dan jDE}\\[0.25cm]
+    {\large\color{white!90} Fungsi Benchmark Kontinu ($n \in \{10, 30\}$) dan Kasus Kebijakan Persediaan $(Q, r)$ Berkendala}\\[1.55cm]
+    \begin{columns}[T]
+      \begin{column}{0.58\textwidth}
+        {\normalsize\bfseries\color{itbnavy}\NomorKelompok}\\[0.12cm]
+        {\small\color{itbtext}
+          $\bullet$ \AnggotaSatu\\[0.05cm]
+          $\bullet$ \AnggotaDua
+        }
+      \end{column}
+      \begin{column}{0.38\textwidth}
+        \raggedleft
+        {\small\color{itbmute}
+          Program Studi Teknik Industri\\
+          Institut Teknologi Bandung\\[0.1cm]
+          \textbf{Reproducible:} \texttt{AOM\_T2\_Program\_Kelompok.ipynb}
+        }
+      \end{column}
+    \end{columns}
+  \end{minipage}
+\end{frame}
+}
+
+% ==============================================================================
+% SLIDE 2: AGENDA & KEPATUHAN ATURAN
+% ==============================================================================
+\begin{frame}{Agenda Presentasi \& Kepatuhan Aturan Desain}
+  \framesubtitle{Alur eksperimen terstruktur dengan jaminan reproduksibilitas penuh}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.50\textwidth}
+      \textbf{\color{itbnavy}Alur Pembahasan (15 Menit)}
+      \vspace{0.1cm}
+      {\footnotesize
+      \begin{enumerate}\setlength\itemsep{4pt}
+        \item \textbf{Rancangan \& Verifikasi (Tahap 1)}: DE/rand/1/bin sinkron, PSO \textit{gbest}, batas domain, verifikasi Slide 36 \& 41.
+        \item \textbf{Tuning Parameter (Tahap 2)}: \textit{Grid search} 3$\times$3 pada Rosenbrock \& Rastrigin ($n=10$, 5 seed).
+        \item \textbf{Benchmark \& Modifikasi (Tahap 3--4)}: Uji 4 fungsi ($n \in \{10, 30\}$, 10 seed), Wilcoxon ($\alpha=0{,}05$), dan \textbf{jDE}.
+        \item \textbf{Kasus Persediaan $(Q, r)$ (Tahap 5)}: Hadley-Whitin, diagnostik kendala \& batas (4 skenario), solusi terbaik 10 barang.
+        \item \textbf{Simpulan \& Rekomendasi}.
+      \end{enumerate}
+      }
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{block}{Kepatuhan Aturan Ketat Tugas 2}
+        \footnotesize
+        \begin{itemize}\setlength\itemsep{3pt}
+          \item \textbf{Tanpa library DE/PSO siap pakai}: seluruh inti DE, PSO, dan jDE ditulis mandiri dengan \texttt{numpy}; \texttt{scipy} hanya untuk \texttt{ranksums}, \texttt{ndtr}, dan \texttt{norm.ppf}.
+          \item \textbf{Reproducibility 100\%}: seluruh pembangkit acak memakai \texttt{np.random.default\_rng(seed)} dengan seed tetap.
+          \item \textbf{Selaras Kode--Pseudocode}: DE dan jDE menggunakan pembaruan generasi \textbf{sinkron} $t \to t+1$ (Talbi Alg. 3.8).
+          \item \textbf{Kelayakan Mutlak}: setiap solusi persediaan lolos uji \texttt{np.all(inv\_kendala(x\_best) <= 1e-9)}.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 3: RANCANGAN ALGORITMA DASAR
+% ==============================================================================
+\begin{frame}{Rancangan Algoritma Dasar: DE/rand/1/bin Sinkron \& PSO \textit{gbest}}
+  \framesubtitle{Pseudocode 100\% selaras dengan implementasi kode di \texttt{AOM\_T2\_Program\_Kelompok.ipynb}}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \begin{block}{DE/rand/1/bin (Sinkron, Talbi Alg. 3.8)}
+        \tiny\ttfamily
+        Inisialisasi pop[0..NP-1] $\sim U(l, u)$, evaluasi fit; ev $\gets$ NP\\
+        \textbf{while} ev + NP $\le$ anggaran:\\
+        \quad \textbf{for} i = 0..NP-1 (baca pop generasi $t$):\\
+        \quad\quad pilih $r_1 \ne r_2 \ne r_3 \ne i$ acak seragam\\
+        \quad\quad $v_i \gets \text{pop}[r_1] + F \cdot (\text{pop}[r_2] - \text{pop}[r_3])$\\
+        \quad\quad $u_{i,j} \gets v_{i,j}$ jika $\text{rand}_j \le CR$ / $j=j_{\text{rand}}$, else $\text{pop}[i,j]$\\
+        \quad\quad $u_i \gets \text{batas}(u_i, l, u)$\\
+        \quad evaluasi $f(u_i)$ serentak; ev $\gets$ ev + NP\\
+        \quad seleksi 1-vs-1 ($t+1$): ganti jika $f(u_i) \le \text{fit}[i]$ (atau Deb)\\
+        \quad catat $i_{\text{best}}$ pada riwayat
+      \end{block}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{PSO (\textit{gbest} dengan Bobot Inersia)}
+        \tiny\ttfamily
+        $v_{\max} \gets 0{,}2(u - l)$; $x \sim U(l, u)$; $v \sim 0{,}1\,U(-v_{\max}, v_{\max})$\\
+        $p \gets x$; $fp \gets f(x)$; $g \gets p_{\text{terbaik}}$; ev $\gets$ ukuran\\
+        \textbf{while} ev + ukuran $\le$ anggaran:\\
+        \quad \textbf{for} i = 0..ukuran-1:\\
+        \quad\quad bangkitkan $r_1, r_2 \sim U(0,1)^n$ per dimensi\\
+        \quad\quad $v_i \gets \text{clip}(w v_i + c_1 r_1 (p_i - x_i) + c_2 r_2 (g - x_i), -v_{\max}, v_{\max})$\\
+        \quad\quad $x_i \gets \text{batas}(x_i + v_i, l, u)$\\
+        \quad evaluasi $f(x_i)$ serentak; ev $\gets$ ev + ukuran\\
+        \quad perbarui $p_i \gets x_i$ jika $f(x_i) < fp_i$ (atau Deb ketat)\\
+        \quad perbarui $g$ dari seluruh $p_i$ bila lebih baik
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.12cm}
+  \begin{center}
+    \footnotesize\textbf{\color{itbnavy}Penanganan Batas:} \texttt{batas\_proyeksi} (\textit{clip}, benchmark) \quad|\quad \texttt{batas\_pantul} (\textit{reflection}, persediaan) \quad|\quad \texttt{batas\_acak}
+  \end{center}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 4: VERIFIKASI CONTOH NUMERIK SLIDE 36 & 41
+% ==============================================================================
+\begin{frame}{Verifikasi Contoh Numerik Slide \& Reproducibility}
+  \framesubtitle{Pengujian otomatis (\texttt{assert}) seluruh komponen inti sebelum eksperimen}
+  \begin{table}[h]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{5pt}
+    \begin{tabular}{@{}lllc@{}}
+      \toprule
+      \textbf{Uji Verifikasi} & \textbf{Nilai Acuan Slide / Kriteria} & \textbf{Hasil Program} & \textbf{Status} \\
+      \midrule
+      DE (Slide 36) -- Mutasi & $\mathbf{v} = (-0{,}75;\; 0{,}75)$ & \texttt{[-0.75, 0.75]} & \pill{itbgreen}{PASS} \\
+      DE (Slide 36) -- Crossover & $\mathbf{u} = (-0{,}75;\; 2{,}0)$ & \texttt{[-0.75, 2.0]} & \pill{itbgreen}{PASS} \\
+      DE (Slide 36) -- Seleksi & $f(\mathbf{u}) = 4{,}5625 \le f(\mathbf{x}_1) = 5$ & \texttt{4.5625 <= 5.0} & \pill{itbgreen}{PASS} \\
+      \midrule
+      PSO (Slide 41) -- Kecepatan & $\mathbf{v}_{\text{baru}} = (-1{,}75;\; -0{,}8)$ & \texttt{[-1.75, -0.8]} (tol $10^{-12}$) & \pill{itbgreen}{PASS} \\
+      PSO (Slide 41) -- Posisi & $\mathbf{x}_{\text{baru}} = (0{,}25;\; 0{,}2)$ & \texttt{[0.25, 0.2]} (tol $10^{-12}$) & \pill{itbgreen}{PASS} \\
+      PSO (Slide 41) -- Objektif & $f(\mathbf{x}_{\text{baru}}) = 0{,}1025$ & \texttt{0.1025} & \pill{itbgreen}{PASS} \\
+      \midrule
+      4 Benchmark & Optimum $f(\mathbf{x}^*) = 0$, $n \in \{10, 30\}$ & $< 10^{-12}$ (Ackley $4{,}44\times 10^{-16}$) & \pill{itbgreen}{PASS} \\
+      Indeks DE & $r_1 \ne r_2 \ne r_3 \ne i$ (200 generasi) & 100\% unik (Fisher-Yates vektor) & \pill{itbgreen}{PASS} \\
+      Reproducibility & 2 run seed sama (DE, PSO, jDE) & Identik \textit{bit-for-bit} (\texttt{array\_equal}) & \pill{itbgreen}{PASS} \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 5: RANCANGAN PERCOBAAN & LINGKUNGAN
+% ==============================================================================
+\begin{frame}{Rancangan Percobaan \& Spesifikasi Lingkungan}
+  \framesubtitle{Desain eksperimen adil berbasis anggaran evaluasi fungsi yang setara}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.58\textwidth}
+      \textbf{\color{itbnavy}Matriks Eksperimen}
+      \vspace{0.06cm}
+      {\scriptsize
+      \setlength{\tabcolsep}{3pt}
+      \begin{tabular}{@{}llll@{}}
+        \toprule
+        \textbf{Tahap} & \textbf{Masalah} & \textbf{Seed} & \textbf{Anggaran Eval} \\
+        \midrule
+        2. Tuning & Rosenbrock, Rastrigin ($n=10$) & $1\dots 5$ & $100.000$ \\
+        3--4. Bench & Sphere, Rosenbrock, & $1\dots 10$ & $10.000 \cdot n$ \\
+                        & Rastrigin, Ackley ($n \in \{10, 30\}$) & & ($100\text{rb}/300\text{rb}$) \\
+        5. Persediaan & $(Q, r)$ 10 barang ($n=20$) & $1\dots 10$ & $50.000$ \\
+        \bottomrule
+      \end{tabular}
+      }
+      \vspace{0.25cm}
+      \textbf{\color{itbnavy}Pembagian Peran Kelompok}
+      \vspace{0.08cm}
+      {\footnotesize
+      \begin{itemize}\setlength\itemsep{2pt}
+        \item \textbf{\AnggotaSatu}: Implementasi DE/jDE, tuning, benchmark, dan analisis statistik Wilcoxon.
+        \item \textbf{\AnggotaDua}: Implementasi PSO, model persediaan $(Q,r)$, diagnostik kendala, visualisasi, dan penyusunan laporan/slide.
+      \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \begin{block}{Spesifikasi Komputasi (Otomatis)}
+        \footnotesize
+        \begin{itemize}\setlength\itemsep{3pt}
+          \item \textbf{OS}: Windows 11 (\texttt{10.0.26200})
+          \item \textbf{Prosesor}: Intel64 Family 6 Model 154 (20 logical cores)
+          \item \textbf{Python}: \texttt{3.13.5}
+          \item \textbf{NumPy}: \texttt{2.5.2}
+          \item \textbf{SciPy}: \texttt{1.18.1}
+          \item \textbf{Matplotlib / Pandas}: \texttt{3.11.1} / \texttt{2.3.3}
+          \item \textbf{Total Data Utama}: 270 run (\texttt{AOM\_T2\_Hasil\_Kelompok.csv})
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 6: TAHAP 2 — TUNING PARAMETER
+% ==============================================================================
+\begin{frame}{Tahap 2: Tuning Parameter (\textit{Grid Search}, $n = 10$, 5 Seed)}
+  \framesubtitle{Keseimbangan fungsi \textit{non-separable} (Rosenbrock) dan \textit{multimodal} (Rastrigin)}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.51\textwidth}
+      \centering
+      \includegraphics[width=\textwidth,height=0.58\textheight,keepaspectratio]{outputs/figures/tuning_heatmap.png}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      {\small\bfseries\color{itbnavy}Setelan Terpilih (Rank Gabungan Terbaik)}\\[-0.15cm]
+      \begin{block}{DE: $NP=50,\; F=0{,}6,\; CR=0{,}5$}
+        \scriptsize
+        \begin{itemize}\setlength\itemsep{1pt}
+          \item \textbf{Rank gabungan = 2,00} (terbaik dari 9 kombinasi).
+          \item Rosenbrock: rata $0{,}0772$ (med $0{,}0090$); Rastrigin: $0{,}0000$.
+          \item \textit{Trade-off}: $CR=0{,}9$ kuat di Rosenbrock ($3{,}96\times 10^{-27}$) namun gagal di Rastrigin ($5{,}64$); $CR=0{,}5$ seimbang.
+        \end{itemize}
+      \end{block}
+      \begin{block}{PSO: $\text{ukuran}=30,\; w=0{,}7298,\; c_1=c_2=1{,}49618$}
+        \scriptsize
+        \begin{itemize}\setlength\itemsep{1pt}
+          \item \textbf{Rank gabungan = 2,00} (setara faktor konstriksi Clerc).
+          \item Rosenbrock: rata $0{,}8011$ (med $0{,}0042$); Rastrigin: $7{,}1637$.
+          \item Lebih stabil daripada $w=0{,}9, c=1{,}0$ di lembah melengkung.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 7: TAHAP 3 — BENCHMARK DE vs PSO & WILCOXON
+% ==============================================================================
+\begin{frame}{Tahap 3: Benchmark DE vs PSO \& Uji Wilcoxon ($\alpha = 0{,}05$)}
+  \framesubtitle{10 seed per skenario, anggaran $10.000 \cdot n$ evaluasi; $+$ = DE unggul, $-$ = PSO unggul, $\approx$ = tidak signifikan}
+  \begin{table}[h]
+    \centering
+    \scriptsize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{@{}lcrrrrrcc@{}}
+      \toprule
+      \textbf{Fungsi} & \textbf{$n$} & \textbf{Rata DE} & \textbf{Median DE} & \textbf{Rata PSO} & \textbf{Median PSO} & \textbf{Waktu (s)} & \textbf{$p$-value} & \textbf{Tanda} \\
+      \midrule
+      Sphere     & 10 & $4{,}16\times 10^{-70}$ & $3{,}40\times 10^{-70}$ & $\mathbf{4{,}46\times 10^{-158}}$ & $2{,}98\times 10^{-159}$ & 0,14 / 0,10 & $1{,}57\times 10^{-4}$ & \pill{itbaccent}{$-$} \\
+      Rosenbrock & 10 & $0{,}0714$ & $0{,}0076$ & $0{,}8065$ & $0{,}0049$ & 0,15 / 0,13 & $0{,}4963$ & \pill{itbmute}{$\approx$} \\
+      Rastrigin  & 10 & $\mathbf{0{,}0000}$ & $0{,}0000$ & $7{,}0642$ & $4{,}9748$ & 0,15 / 0,10 & $1{,}57\times 10^{-4}$ & \pill{itbnavy}{$+$} \\
+      Ackley     & 10 & $3{,}64\times 10^{-15}$ & $4{,}00\times 10^{-15}$ & $4{,}00\times 10^{-15}$ & $4{,}00\times 10^{-15}$ & 0,15 / 0,13 & $0{,}7055$ & \pill{itbmute}{$\approx$} \\
+      \midrule
+      Sphere     & 30 & $3{,}96\times 10^{-48}$ & $3{,}72\times 10^{-48}$ & $\mathbf{1{,}87\times 10^{-151}}$ & $6{,}35\times 10^{-163}$ & 0,41 / 0,34 & $1{,}57\times 10^{-4}$ & \pill{itbaccent}{$-$} \\
+      Rosenbrock & 30 & $9{,}4664$ & $9{,}4783$ & $310{,}1243$ & $\mathbf{0{,}1971}$ & 0,48 / 0,43 & $0{,}0233$ & \pill{itbaccent}{$-$} \\
+      Rastrigin  & 30 & $106{,}6262$ & $107{,}8653$ & $\mathbf{77{,}0096}$ & $77{,}1091$ & 0,54 / 0,42 & $0{,}0041$ & \pill{itbaccent}{$-$} \\
+      Ackley     & 30 & $\mathbf{5{,}42\times 10^{-15}}$ & $4{,}00\times 10^{-15}$ & $1{,}6552$ & $1{,}5740$ & 0,52 / 0,47 & $1{,}57\times 10^{-4}$ & \pill{itbnavy}{$+$} \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \vspace{0.08cm}
+  \footnotesize
+  \begin{itemize}\setlength\itemsep{2pt}
+    \item \textbf{Unimodal (Sphere)}: PSO melaju sangat cepat ke $10^{-151}$--$10^{-158}$ berkat tarikan langsung $p_i$ dan $g$.
+    \item \textbf{Multimodal \textit{Non-Separable} (Ackley $n=30$)}: PSO kerap terjebak optimum lokal ($1{,}66$), sedangkan DE konsisten mencapai lantai presisi ($\sim 10^{-15}$).
+    \item \textbf{Keterbatasan DE Dasar ($F=0{,}6, CR=0{,}5$)}: di $n=30$, Rastrigin terhenti di $106{,}6$ dan Rosenbrock terhenti di $9{,}47$ karena parameter $(F, CR)$ statis.
+  \end{itemize}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 8: TAHAP 4 — MODIFIKASI jDE
+% ==============================================================================
+\begin{frame}{Tahap 4: Modifikasi Algoritma -- jDE (\textit{Self-Adaptive DE})}
+  \framesubtitle{Mengatasi konflik parameter $(F, CR)$ tetap melalui adaptasi per individu (Brest et al., 2006)}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \textbf{\color{itbnavy}Alasan Teoretis Pemilihan jDE}
+      \vspace{0.04cm}
+      \scriptsize
+      \begin{itemize}\setlength\itemsep{2.5pt}
+        \item DE dasar menghadapi \textit{trade-off}: fungsi \textit{separable multimodal} (Rastrigin) butuh $CR$ kecil agar koordinat baik tidak rusak; fungsi \textit{non-separable} (Rosenbrock) butuh $CR$ besar agar variabel bergerak serempak.
+        \item \textbf{jDE} menyematkan $(F_i, CR_i)$ pada tiap individu (awal $F_i = 0{,}5,\; CR_i = 0{,}9$):\\[-6pt]
+          \[\begin{aligned}
+            F_i^{\text{trial}} &= \begin{cases} F_l + r_1 F_u, & r_2 < \tau_1 \\ F_i, & \text{lainnya} \end{cases}\\[-2pt]
+            CR_i^{\text{trial}} &= \begin{cases} r_3, & r_4 < \tau_2 \\ CR_i, & \text{lainnya} \end{cases}
+          \end{aligned}\]
+        \item Konstanta standar: $F_l=0{,}1,\; F_u=0{,}9,\; \tau_1=\tau_2=0{,}1$.
+        \item \textbf{Tanpa biaya evaluasi tambahan}: $(F_i^{\text{trial}}, CR_i^{\text{trial}})$ dipertahankan hanya jika $\mathbf{u}_i$ menang seleksi.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Pseudocode jDE (Sinkron, Selaras Kode)}
+        \tiny\ttfamily
+        Inisialisasi pop, $F_{\text{vec}} \gets 0{,}5$, $CR_{\text{vec}} \gets 0{,}9$; ev $\gets$ NP\\
+        \textbf{while} ev + NP $\le$ anggaran:\\
+        \quad $F_{\text{tr}} \gets \text{where}(\text{rand}<\tau_1,\; F_l+\text{rand}\cdot F_u,\; F_{\text{vec}})$\\
+        \quad $CR_{\text{tr}} \gets \text{where}(\text{rand}<\tau_2,\; \text{rand},\; CR_{\text{vec}})$\\
+        \quad pilih $r_1 \ne r_2 \ne r_3 \ne i$ seragam untuk semua $i$\\
+        \quad $V \gets \text{pop}[r_1] + F_{\text{tr}} \odot (\text{pop}[r_2] - \text{pop}[r_3])$\\
+        \quad crossover binomial pakai $CR_{\text{tr}}$ dan $j_{\text{rand}}$\\
+        \quad $U \gets \text{batas}(U, l, u)$; evaluasi $f(U)$; ev $\gets$ ev + NP\\
+        \quad \textbf{for} setiap $i$ menang seleksi (standar / Deb):\\
+        \quad\quad $\text{pop}[i] \gets U[i]$; $\text{fit}[i] \gets f(U[i])$\\
+        \quad\quad $F_{\text{vec}}[i] \gets F_{\text{tr}}[i]$; $CR_{\text{vec}}[i] \gets CR_{\text{tr}}[i]$\\
+        \quad catat $i_{\text{best}}$
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 9: EVALUASI MODIFIKASI jDE
+% ==============================================================================
+\begin{frame}{Evaluasi jDE vs DE Dasar \& PSO (Wilcoxon $\alpha = 0{,}05$)}
+  \framesubtitle{jDE unggul signifikan pada 5/8 skenario atas DE dasar tanpa pernah kalah di satu pun skenario}
+  \begin{table}[h]
+    \centering
+    \scriptsize
+    \setlength{\tabcolsep}{3.5pt}
+    \begin{tabular}{@{}lcrrrrcc@{}}
+      \toprule
+      \textbf{Fungsi} & \textbf{$n$} & \textbf{Rata DE} & \textbf{Rata PSO} & \textbf{Rata jDE} & \textbf{SD jDE} & \textbf{jDE vs DE ($p$)} & \textbf{jDE vs PSO ($p$)} \\
+      \midrule
+      Sphere     & 10 & $4{,}16\times 10^{-70}$ & $\mathbf{4{,}46\times 10^{-158}}$ & $5{,}24\times 10^{-95}$ & $9{,}33\times 10^{-95}$ & \pill{itbgreen}{$+$} ($1{,}57\times 10^{-4}$) & \pill{itbaccent}{$-$} ($1{,}57\times 10^{-4}$) \\
+      Rosenbrock & 10 & $0{,}0714$ & $0{,}8065$ & $\mathbf{1{,}92\times 10^{-16}}$ & $4{,}92\times 10^{-16}$ & \pill{itbgreen}{$+$} ($1{,}57\times 10^{-4}$) & \pill{itbgreen}{$+$} ($1{,}57\times 10^{-4}$) \\
+      Rastrigin  & 10 & $\mathbf{0{,}0000}$ & $7{,}0642$ & $\mathbf{0{,}0000}$ & $0{,}0000$ & \pill{itbmute}{$\approx$} ($1{,}0000$) & \pill{itbgreen}{$+$} ($1{,}57\times 10^{-4}$) \\
+      Ackley     & 10 & $3{,}64\times 10^{-15}$ & $4{,}00\times 10^{-15}$ & $\mathbf{3{,}29\times 10^{-15}}$ & $1{,}50\times 10^{-15}$ & \pill{itbmute}{$\approx$} ($0{,}7055$) & \pill{itbmute}{$\approx$} ($0{,}4497$) \\
+      \midrule
+      Sphere     & 30 & $3{,}96\times 10^{-48}$ & $\mathbf{1{,}87\times 10^{-151}}$ & $1{,}00\times 10^{-126}$ & $2{,}68\times 10^{-126}$ & \pill{itbgreen}{$+$} ($1{,}57\times 10^{-4}$) & \pill{itbaccent}{$-$} ($1{,}57\times 10^{-4}$) \\
+      Rosenbrock & 30 & $9{,}4664$ & $310{,}1243$ & $\mathbf{0{,}0017}$ & $0{,}0051$ & \pill{itbgreen}{$+$} ($1{,}57\times 10^{-4}$) & \pill{itbgreen}{$+$} ($0{,}0015$) \\
+      Rastrigin  & 30 & $106{,}6262$ & $77{,}0096$ & $\mathbf{0{,}0000}$ & $0{,}0000$ & \pill{itbgreen}{$+$} ($1{,}57\times 10^{-4}$) & \pill{itbgreen}{$+$} ($1{,}57\times 10^{-4}$) \\
+      Ackley     & 30 & $5{,}42\times 10^{-15}$ & $1{,}6552$ & $\mathbf{4{,}00\times 10^{-15}}$ & $0{,}0000$ & \pill{itbmute}{$\approx$} ($0{,}1306$) & \pill{itbgreen}{$+$} ($1{,}57\times 10^{-4}$) \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \vspace{0.08cm}
+  \footnotesize
+  \begin{itemize}\setlength\itemsep{2pt}
+    \item \textbf{Terobosan Rastrigin $n=30$}: jDE menemukan optimum eksak $\mathbf{0{,}0000}$ pada \textbf{10/10 seed} (DE $= 106{,}63$, PSO $= 77{,}01$).
+    \item \textbf{Rosenbrock $n=30$}: rata-rata turun drastis dari $9{,}47$ (DE) dan $310{,}12$ (PSO) menjadi $\mathbf{0{,}0017}$ (median $2{,}17\times 10^{-5}$).
+    \item \textbf{Efisiensi waktu}: waktu rata-rata jDE hanya $0{,}15$--$0{,}18$ s/run ($n=10$) dan $0{,}51$--$0{,}59$ s/run ($n=30$).
+  \end{itemize}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 10: KURVA KONVERGENSI n=10
+% ==============================================================================
+\begin{frame}{Kurva Konvergensi Run Median -- Fungsi Benchmark ($n = 10$)}
+  \framesubtitle{Skala logaritmik sumbu-$y$ pada anggaran 100.000 evaluasi}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.64\textwidth}
+      \centering
+      \includegraphics[width=\textwidth,height=0.62\textheight,keepaspectratio]{outputs/figures/konvergensi_benchmark_n10.png}
+    \end{column}
+    \begin{column}{0.34\textwidth}
+      \textbf{\color{itbnavy}Seed Run Median ($n=10$)}
+      \vspace{0.04cm}
+      {\scriptsize
+      \begin{tabular}{@{}lccc@{}}
+        \toprule
+        \textbf{Fungsi} & \textbf{DE} & \textbf{PSO} & \textbf{jDE} \\
+        \midrule
+        Sphere     & 9 & 6 & 5 \\
+        Rosenbrock & 5 & 3 & 2 \\
+        Rastrigin  & 6 & 8 & 6 \\
+        Ackley     & 5 & 6 & 6 \\
+        \bottomrule
+      \end{tabular}
+      }
+      \vspace{0.12cm}
+      \textbf{\color{itbnavy}Pengamatan Utama}
+      \vspace{0.04cm}
+      \scriptsize
+      \begin{itemize}\setlength\itemsep{2pt}
+        \item \textbf{Sphere}: PSO paling curam menembus batas presisi $10^{-16}$, diikuti jDE lalu DE.
+        \item \textbf{Rosenbrock}: jDE terus menuruni lembah melengkung hingga $10^{-16}$, sementara DE dan PSO melandai.
+        \item \textbf{Rastrigin}: DE dan jDE mencapai optimum global sebelum 60.000 eval; PSO stagnan di optimum lokal.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 11: KURVA KONVERGENSI n=30
+% ==============================================================================
+\begin{frame}{Kurva Konvergensi Run Median -- Fungsi Benchmark ($n = 30$)}
+  \framesubtitle{Skala logaritmik sumbu-$y$ pada anggaran 300.000 evaluasi}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.64\textwidth}
+      \centering
+      \includegraphics[width=\textwidth,height=0.68\textheight,keepaspectratio]{outputs/figures/konvergensi_benchmark_n30.png}
+    \end{column}
+    \begin{column}{0.34\textwidth}
+      \textbf{\color{itbnavy}Seed Run Median ($n=30$)}
+      \vspace{0.08cm}
+      {\scriptsize
+      \begin{tabular}{@{}lccc@{}}
+        \toprule
+        \textbf{Fungsi} & \textbf{DE} & \textbf{PSO} & \textbf{jDE} \\
+        \midrule
+        Sphere     & 7 & 7 & 5 \\
+        Rosenbrock & 10 & 2 & 8 \\
+        Rastrigin  & 3 & 9 & 6 \\
+        Ackley     & 7 & 9 & 6 \\
+        \bottomrule
+      \end{tabular}
+      }
+      \vspace{0.22cm}
+      \textbf{\color{itbnavy}Pengamatan Dimensi Tinggi}
+      \vspace{0.06cm}
+      \footnotesize
+      \begin{itemize}\setlength\itemsep{3pt}
+        \item Pada $n=30$, perbedaan adaptasi jDE makin menonjol: pada \textbf{Rastrigin}, kurva jDE turun tajam menuju $0$ sekitar 220.000 eval saat DE dan PSO mendatar.
+        \item Pada \textbf{Ackley}, DE dan jDE sama-sama stabil, sedangkan PSO terjebak di dataran lokal ($\sim 1{,}57$).
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 12: TAHAP 5 — KASUS PERSEDIAAN & HADLEY-WHITIN
+% ==============================================================================
+\begin{frame}{Tahap 5: Kasus Kebijakan Persediaan $(Q, r)$ \& Hadley-Whitin}
+  \framesubtitle{10 barang, 20 variabel diskrit, kendala gudang $V = 65\text{ m}^3$ \& modal $B = 190.000$ ribu Rp}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.43\textwidth}
+      \textbf{\color{itbnavy}Formulasi Model $(Q, r)$}
+      \vspace{0.04cm}
+      {\tiny
+      \[
+        \min \text{TC} = \sum_{i=1}^{10} \left[\frac{A_i D_i}{Q_i} + h_i\!\left(\frac{Q_i}{2} + r_i - \mu_i\right) + \pi_i \frac{D_i}{Q_i}\sigma_i G(z_i)\right]
+      \]
+      }
+      \scriptsize
+      \vspace{-0.1cm}
+      \begin{itemize}\setlength\itemsep{2pt}
+        \item $Q_i$ kelipatan $k_i$ ($\ge k_i$); $r_i \in \mathbb{Z},\; r_i \ge \lceil \mu_i \rceil$ (dibulatkan di dalam evaluasi).
+        \item $g_1$: $\sum v_i(Q_i + r_i - \mu_i)/65 - 1 \le 0$.
+        \item $g_2$: $\sum c_i(Q_i/2 + r_i - \mu_i)/190.000 - 1 \le 0$.
+        \item \textbf{Acuan kontinu}: $\text{TC}_{\text{acuan}} = \mathbf{162.976{,}72}$ ribu Rp/thn.
+        \item \textbf{Anggaran}: $50.000$ evaluasi, 10 seed.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+      \textbf{\color{itbnavy}Pembanding Hadley-Whitin per Barang (Tanpa Kendala)}
+      \vspace{0.06cm}
+      {\scriptsize
+      \setlength{\tabcolsep}{2.5pt}
+      \begin{tabular}{@{}crrrrrr@{}}
+        \toprule
+        \textbf{Brg} & \textbf{$\mu_i$} & \textbf{$Q_{\text{HW}}$} & \textbf{$r_{\text{HW}}$} & \textbf{TC Item} & \textbf{Gudang} & \textbf{Modal} \\
+        \midrule
+        1  & 200,00 &   430,58 & 280,22 & 10.854,49 & 10,22 & 25.118,29 \\
+        2  & 230,77 & 1.007,73 & 358,90 & 11.358,58 & 11,36 & 25.279,80 \\
+        3  & 150,00 &   235,73 & 209,42 & 18.446,73 & 14,76 & 44.320,91 \\
+        4  & 319,23 &   606,22 & 472,56 & 11.393,31 & 11,39 & 27.386,48 \\
+        5  & 115,38 &   154,37 & 152,75 & 20.131,65 & 15,34 & 48.109,34 \\
+        6  & 355,77 & 1.475,64 & 573,42 &  7.619,80 & 10,16 & 17.198,43 \\
+        7  & 157,69 &   369,30 & 222,92 & 14.122,10 & 13,04 & 32.483,95 \\
+        8  & 392,31 &   530,08 & 533,36 & 12.583,64 &  8,05 & 30.456,71 \\
+        9  & 126,92 &   262,09 & 187,82 & 15.342,22 & 12,92 & 36.469,92 \\
+        10 & 182,69 &   698,99 & 294,97 & 10.140,74 &  6,49 & 23.088,31 \\
+        \midrule
+        \textbf{Tot} & -- & -- & -- & \textbf{131.993,25} & \textbf{113,72} & \textbf{309.912,16} \\
+        \bottomrule
+      \end{tabular}
+      }
+      \vspace{0.05cm}
+      \scriptsize\color{itbaccent}\textbf{Status Hadley-Whitin: TIDAK LAYAK} (Gudang $+74{,}95\%$, Modal $+63{,}11\%$).
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 13: DIAGNOSTIK PENANGANAN KENDALA & BATAS
+% ==============================================================================
+\begin{frame}{Diagnostik Penanganan Kendala \& Batas (4 Skenario, 10 Seed)}
+  \framesubtitle{Mengungkap penyebab kegagalan penalti kuadrat dan \textit{boundary trapping} PSO}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.50\textwidth}
+      \centering
+      \includegraphics[width=\textwidth,height=0.64\textheight,keepaspectratio]{outputs/figures/perbandingan_kendala_persediaan.png}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      {\tiny
+      \setlength{\tabcolsep}{3pt}
+      \begin{tabular}{@{}llrrr@{}}
+        \toprule
+        \textbf{Skenario} & \textbf{Alg} & \textbf{Layak} & \textbf{TC Terbaik} & \textbf{Gap (\%)} \\
+        \midrule
+        Linier ($10^7$)+Proy & DE  & 100\% & 163.247,33 & 0,17 \\
+        Linier ($10^7$)+Proy & PSO & 100\% & 370.529,88 & 127,35 \\
+        Linier ($10^7$)+Proy & jDE & 100\% & 163.033,86 & 0,04 \\
+        \midrule
+        Kuadrat ($10^{10}$)+Proy & DE  & 80\% & 163.205,32 & 0,14 \\
+        Kuadrat ($10^{10}$)+Proy & PSO & 40\% & 780.614,00 & 378,97 \\
+        Kuadrat ($10^{10}$)+Proy & jDE & 60\% & 163.038,55 & 0,04 \\
+        \midrule
+        Deb + Proyeksi & DE  & 100\% & 163.240,71 & 0,16 \\
+        Deb + Proyeksi & PSO & 100\% & 792.191,67 & 386,08 \\
+        Deb + Proyeksi & jDE & 100\% & 163.043,65 & 0,04 \\
+        \midrule
+        \rowcolor{itbsoft}
+        \textbf{Deb + Pantul} & \textbf{DE}  & \textbf{100\%} & \textbf{163.220,38} & \textbf{0,15} \\
+        \rowcolor{itbsoft}
+        \textbf{Deb + Pantul} & \textbf{PSO} & \textbf{100\%} & \textbf{163.019,63} & \textbf{0,03} \\
+        \rowcolor{itbsoft}
+        \textbf{Deb + Pantul} & \textbf{jDE} & \textbf{100\%} & \textbf{163.035,60} & \textbf{0,04} \\
+        \bottomrule
+      \end{tabular}
+      }
+      \vspace{0.08cm}
+      \scriptsize
+      \begin{itemize}\setlength\itemsep{1.5pt}
+        \item \textbf{Penalti Kuadrat}: saat $\epsilon \ll 1$, $\epsilon^2 \ll \epsilon$ membuat penalti kalah oleh penghematan TC $\to$ tidak layak.
+        \item \textbf{\textit{Boundary Trapping} PSO}: pada \texttt{batas\_proyeksi}, $\sim$99\% ruang awal tak layak sehingga partikel menempel di $Q_i=k_i$ ($A_iD_i/Q_i$ meledak).
+        \item \textbf{Deb + Pantul}: memantulkan partikel ke interior; gap PSO turun dari 386\% ke \textbf{0,0263\%}!
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 14: HASIL UTAMA PERSEDIAAN & WILCOXON
+% ==============================================================================
+\begin{frame}{Hasil Utama Kasus Persediaan (Aturan Deb + \texttt{batas\_pantul})}
+  \framesubtitle{10 seed, 50.000 evaluasi; seluruh 30 run lolos verifikasi kelayakan mutlak ($\le 10^{-9}$)}
+  \begin{table}[h]
+    \centering
+    \scriptsize
+    \setlength{\tabcolsep}{2.8pt}
+    \begin{tabular}{@{}lcrrrrrrrr@{}}
+      \toprule
+      \textbf{Alg} & \textbf{Layak} & \textbf{TC Terbaik} & \textbf{Gap Min} & \textbf{TC Rata2} & \textbf{Gap Rata} & \textbf{TC Median} & \textbf{TC Terburuk} & \textbf{SD} & \textbf{$t$ (s)} \\
+      \midrule
+      DE  & 100\% & 163.220,38 & 0,1495\% & 163.321,81 & 0,2117\% & 163.326,46 & 163.401,51 & 51,98  & 0,2112 \\
+      PSO & 100\% & \textbf{163.019,63} & \textbf{0,0263\%} & 163.153,38 & 0,1084\% & 163.119,31 & 163.428,85 & 137,67 & 0,2702 \\
+      jDE & 100\% & 163.035,60 & 0,0361\% & \textbf{163.055,89} & \textbf{0,0486\%} & \textbf{163.042,82} & \textbf{163.126,36} & \textbf{27,69} & 0,2184 \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \vspace{0.18cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \textbf{\color{itbnavy}Uji Wilcoxon Rank-Sum ($\alpha = 0{,}05$)}
+      \vspace{0.06cm}
+      {\scriptsize
+      \setlength{\tabcolsep}{3pt}
+      \begin{tabular}{@{}lrrrc@{}}
+        \toprule
+        \textbf{Pasangan} & \textbf{Median A} & \textbf{Median B} & \textbf{$p$-value} & \textbf{Tanda} \\
+        \midrule
+        DE vs PSO  & 163.326,46 & 163.119,31 & $0{,}0052$ & \pill{itbaccent}{$-$} \\
+        jDE vs DE  & 163.042,82 & 163.326,46 & $1{,}57\times 10^{-4}$ & \pill{itbgreen}{$+$} \\
+        jDE vs PSO & 163.042,82 & 163.119,31 & $0{,}3258$ & \pill{itbmute}{$\approx$} \\
+        \bottomrule
+      \end{tabular}
+      }
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Interpretasi Kinerja Persediaan}
+        \footnotesize
+        \begin{itemize}\setlength\itemsep{3pt}
+          \item \textbf{PSO} mencapai solusi tunggal terbaik ($\text{TC}=163.019{,}63$, gap \textbf{0,0263\%} dari acuan kontinu tanpa pembulatan), tetapi varians antar-seed lebih tinggi ($\text{SD}=137{,}67$).
+          \item \textbf{jDE} paling stabil dan unggul signifikan atas DE ($p=1{,}57\times 10^{-4}$), dengan rata-rata gap hanya \textbf{0,0486\%} dan $\text{SD}=\mathbf{27{,}69}$.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 15: SOLUSI LAYAK TERBAIK & KONVERGENSI PERSEDIAAN
+% ==============================================================================
+\begin{frame}{Solusi Layak Terbaik 10 Barang \& Kurva Konvergensi Persediaan}
+  \framesubtitle{Solusi terbaik keseluruhan: PSO (seed 2), $\text{TC} = 163.019{,}63$ (Gap $0{,}0263\%$)}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      {\tiny
+      \setlength{\tabcolsep}{2.2pt}
+      \begin{tabular}{@{}ccrrrrrr@{}}
+        \toprule
+        \textbf{Brg} & \textbf{$k_i$} & \textbf{$Q_i^*$} & \textbf{$r_i^*$} & \textbf{SS} & \textbf{TC Item} & \textbf{Gudang} & \textbf{Modal} \\
+        \midrule
+        1  & 10 & 220 & 268 &  68,00 & 13.444,53 & 5,76 & 15.130,00 \\
+        2  & 20 & 500 & 339 & 108,23 & 14.289,35 & 6,08 & 14.329,23 \\
+        3  &  5 & 125 & 199 &  49,00 & 22.670,31 & 8,70 & 27.875,00 \\
+        4  & 10 & 310 & 450 & 130,77 & 14.112,58 & 6,61 & 17.146,15 \\
+        5  &  5 &  80 & 147 &  31,62 & 24.773,66 & 8,93 & 30.078,46 \\
+        6  & 50 & 750 & 541 & 185,23 &  9.461,69 & 5,61 & 10.084,15 \\
+        7  & 10 & 190 & 212 &  54,31 & 17.494,58 & 7,33 & 19.410,00 \\
+        8  & 20 & 280 & 512 & 119,69 & 15.382,39 & 4,80 & 19.476,92 \\
+        9  &  5 & 135 & 178 &  51,08 & 19.034,06 & 7,44 & 22.529,62 \\
+        10 & 25 & 375 & 274 &  91,31 & 12.356,48 & 3,73 & 13.940,38 \\
+        \midrule
+        \textbf{Tot} & -- & -- & -- & -- & \textbf{163.019,63} & \textbf{64,9935} & \textbf{189.999,92} \\
+        \bottomrule
+      \end{tabular}
+      }
+      \vspace{0.12cm}
+      \scriptsize
+      \pill{itbgreen}{LAYAK MUTLAK} Gudang $= 64{,}9935 \le 65\text{ m}^3$\\[2pt]
+      Modal $= 189.999{,}92 \le 190.000$ ribu Rp
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \centering
+      \includegraphics[width=\textwidth,height=0.64\textheight,keepaspectratio]{outputs/figures/konvergensi_persediaan.png}\\[0.08cm]
+      {\scriptsize\color{itbmute}Seed median: DE = 8, PSO = 8, jDE = 9.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 16: SIMPULAN & TANYA JAWAB
+% ==============================================================================
+\begin{frame}{Simpulan \& Rekomendasi}
+  \framesubtitle{Ringkasan temuan utama Tugas 2 TI 4006}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.58\textwidth}
+      \footnotesize
+      \begin{enumerate}\setlength\itemsep{3.5pt}
+        \item \textbf{Kinerja DE vs PSO Bergantung Lanskap}: PSO unggul pada fungsi unimodal (Sphere), sementara DE/rand/1/bin unggul pada multimodal \textit{non-separable} (Ackley $n=30$) dan Rastrigin $n=10$.
+        \item \textbf{Modifikasi jDE Efektif \& Stabil}: adaptasi $(F_i, CR_i)$ menang signifikan pada \textbf{5/8 skenario} atas DE dasar (Rastrigin $n=30$ mencapai $0{,}0000$; Rosenbrock $n=30$ turun ke $0{,}0017$) tanpa biaya evaluasi tambahan.
+        \item \textbf{Kendala \& Batas Domain Sangat Menentukan}: pada kasus persediaan $(Q,r)$, kombinasi \textbf{Aturan Kelayakan Deb + \texttt{batas\_pantul}} menghilangkan \textit{boundary trapping} PSO (gap turun dari $386\%$ ke $0{,}0263\%$) dengan 100\% kelayakan pada semua algoritma.
+        \item \textbf{Rekomendasi Praktis}: gunakan \textbf{jDE + Deb + batas pantul} untuk keandalan tertinggi (rata-rata gap $0{,}0486\%$, SD $27{,}69$).
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.39\textwidth}
+      \begin{block}{Artefak Reproducible}
+        \scriptsize
+        \begin{itemize}\setlength\itemsep{2pt}
+          \item \texttt{AOM\_T2\_Program\_Kelompok.ipynb}
+          \item \texttt{AOM\_T2\_Hasil\_Kelompok.csv} (270 baris)
+          \item \texttt{AOM\_T2\_Hasil\_Kelompok.xlsx} (10 sheet)
+          \item \texttt{outputs/figures/*.png} (13 gambar, 300 dpi)
+          \item \texttt{outputs/ringkasan\_laporan.md}
+        \end{itemize}
+      \end{block}
+      \vspace{0.1cm}
+      \begin{center}
+        {\large\bfseries\color{itbnavy}Terima Kasih}\\[0.05cm]
+        {\footnotesize\color{itbmute}Sesi Tanya Jawab (5 Menit)}
+      \end{center}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}
