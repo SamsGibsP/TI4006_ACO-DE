@@ -29,42 +29,12 @@
 \definecolor{itbtext}{RGB}{38,44,54}
 \definecolor{itbmute}{RGB}{100,110,125}
 
-\usetheme{default}
-\setbeamertemplate{navigation symbols}{}
-\setbeamercolor{normal text}{fg=itbtext,bg=white}
+% Tema bawaan Beamer: Madrid (frametitle berbilah, block membulat + bayangan,
+% footline 3 kolom penulis | judul | tanggal + nomor halaman). Warna struktur = navy ITB.
+\usetheme{Madrid}
 \setbeamercolor{structure}{fg=itbnavy}
-\setbeamercolor{frametitle}{fg=itbnavy,bg=white}
-\setbeamercolor{title}{fg=white,bg=itbnavy}
-\setbeamercolor{block title}{fg=white,bg=itbnavy}
-\setbeamercolor{block body}{fg=itbtext,bg=itbsoft}
 \setbeamercolor{alerted text}{fg=itbaccent}
-\setbeamercolor{itemize item}{fg=itbnavy}
-\setbeamercolor{itemize subitem}{fg=itbaccent}
-
-\setbeamertemplate{frametitle}{%
-  \vspace{0.18cm}%
-  \begin{beamercolorbox}[wd=\paperwidth,leftskip=0.6cm,rightskip=0.6cm]{frametitle}%
-    {\Large\bfseries\insertframetitle}%
-    \ifx\insertframesubtitle\@empty\else
-      \\[0.03cm]{\footnotesize\color{itbmute}\insertframesubtitle}%
-    \fi
-    \\[0.06cm]{\color{itbnavy}\rule{\dimexpr\paperwidth-1.2cm\relax}{0.9pt}}%
-  \end{beamercolorbox}%
-  \vspace{-0.15cm}%
-}
-
-\setbeamertemplate{footline}{
-  \leavevmode%
-  \hbox{%
-    \begin{beamercolorbox}[wd=.75\paperwidth,ht=2.4ex,dp=1.1ex,leftskip=0.6cm]{author in head/foot}%
-      \scriptsize\color{itbmute}TI 4006 -- Tugas 2 (\NomorKelompok): Perbandingan DE, PSO, dan SPSRDEMMS
-    \end{beamercolorbox}%
-    \begin{beamercolorbox}[wd=.25\paperwidth,ht=2.4ex,dp=1.1ex,right,rightskip=0.6cm]{date in head/foot}%
-      \scriptsize\color{itbmute}\textbf{\insertframenumber{} / \inserttotalframenumber}
-    \end{beamercolorbox}%
-  }%
-  \vskip0pt%
-}
+\setbeamertemplate{navigation symbols}{}
 
 \newcommand{\pill}[2]{%
   \tikz[baseline=(char.base)]{\node[fill=#1,text=white,rounded corners=2pt,inner xsep=4pt,inner ysep=1.5pt,font=\scriptsize\bfseries] (char) {#2};}%
@@ -78,49 +48,20 @@
   \end{tikzpicture}%
 }
 
-\title{Perbandingan Differential Evolution, Particle Swarm Optimization, dan SPSRDEMMS}
+\title[DE, PSO, dan SPSRDEMMS]{Perbandingan Differential Evolution, Particle Swarm Optimization, dan SPSRDEMMS}
 \subtitle{Evaluasi pada Empat Fungsi Benchmark dan Kasus Kebijakan Persediaan \texorpdfstring{$(Q, r)$}{(Q, r)} Berkendala}
-\author{\NomorKelompok: \AnggotaSatu{} \& \AnggotaDua}
-\institute{TI 4006 -- Algoritma Optimisasi dan Metaheuristik \\ Teknik Industri, Institut Teknologi Bandung}
-\date{Minggu 16 -- Presentasi Tugas 2}
+\author[\NomorKelompok]{\NomorKelompok\\[0.1cm] \AnggotaSatu{} \and \AnggotaDua}
+\institute[TI ITB]{TI 4006 -- Algoritma Optimisasi dan Metaheuristik \\ Program Studi Teknik Industri, Institut Teknologi Bandung}
+\date[Tugas 2]{Minggu 16 -- Presentasi Tugas 2}
 
 \begin{document}
 
 % ==============================================================================
 % SLIDE 1: JUDUL
 % ==============================================================================
-{
-\setbeamertemplate{footline}{}
-\begin{frame}[plain]
-  \begin{tikzpicture}[remember picture,overlay]
-    \fill[itbnavy] (current page.north west) rectangle ([yshift=-4.75cm]current page.north east);
-    \fill[itbaccent] ([yshift=-4.75cm]current page.north west) rectangle ([yshift=-4.88cm]current page.north east);
-  \end{tikzpicture}
-  \vspace{0.55cm}
-  \begin{minipage}{0.92\textwidth}
-    {\scriptsize\color{white!80}\bfseries TI 4006 -- ALGORITMA OPTIMISASI DAN METAHEURISTIK \quad|\quad TUGAS 2 (KELOMPOK)}\\[0.35cm]
-    {\LARGE\bfseries\color{white} Perbandingan Differential Evolution, Particle Swarm Optimization, dan SPSRDEMMS}\\[0.25cm]
-    {\large\color{white!90} Fungsi Benchmark Kontinu ($n \in \{10, 30\}$) dan Kasus Kebijakan Persediaan $(Q, r)$ Berkendala}\\[1.55cm]
-    \begin{columns}[T]
-      \begin{column}{0.58\textwidth}
-        {\normalsize\bfseries\color{itbnavy}\NomorKelompok}\\[0.12cm]
-        {\small\color{itbtext}
-          $\bullet$ \AnggotaSatu\\[0.05cm]
-          $\bullet$ \AnggotaDua
-        }
-      \end{column}
-      \begin{column}{0.38\textwidth}
-        \raggedleft
-        {\small\color{itbmute}
-          Program Studi Teknik Industri\\
-          Institut Teknologi Bandung\\[0.1cm]
-          \textbf{Reproducible:} \texttt{AOM\_T2\_Program\_Kelompok.ipynb}
-        }
-      \end{column}
-    \end{columns}
-  \end{minipage}
+\begin{frame}
+  \titlepage
 \end{frame}
-}
 
 % ==============================================================================
 % SLIDE 2: AGENDA & KEPATUHAN ATURAN
@@ -298,7 +239,7 @@
       \textbf{\scriptsize\color{itbnavy}Uji Friedman Omnibus (9 Konfigurasi, $\alpha = 0{,}05$)}
       \vspace{0.02cm}
       {\tiny
-      \setlength{\tabcolsep}{3pt}
+      \setlength{\tabcolsep}{1.6pt}
       \begin{tabular}{@{}llrrl@{}}
         \toprule
         \textbf{Alg} & \textbf{Cakupan Uji} & \textbf{$\chi^2_F$} & \textbf{$p$-value} & \textbf{Simpulan} \\
@@ -713,7 +654,6 @@
       \vspace{0.1cm}
       \begin{center}
         {\large\bfseries\color{itbnavy}Terima Kasih}\\[0.05cm]
-        {\footnotesize\color{itbmute}Sesi Tanya Jawab (5 Menit)}
       \end{center}
     \end{column}
   \end{columns}

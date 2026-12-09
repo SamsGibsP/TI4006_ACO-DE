@@ -8,11 +8,11 @@ Repositori untuk mata kuliah **TI 4006 Algoritma Optimisasi dan Metaheuristik**.
 |---|---|
 | `AOM_T2_Program_Kelompok.ipynb` | Notebook utama tugas, *self-contained* dan *reproducible* |
 | `AOM_T2_Hasil_Kelompok.csv` | Hasil mentah 270 run (`masalah, n, algoritma, konfigurasi, seed, hasil, waktu, layak`) |
-| `AOM_T2_Hasil_Kelompok.xlsx` | Seluruh tabel: hasil utama, tuning, Friedman, ANOVA, Wilcoxon, diagnostik kendala, laporan per iterasi, solusi persediaan |
+| `AOM_T2_Hasil_Kelompok.xlsx` | Seluruh tabel: hasil utama, tuning, Friedman, ANOVA, RSM-CCD (DE, PSO, SPSRDEMMS) dan ujinya pada persediaan, waktu komputasi, Wilcoxon, titik kontur, diagnostik kendala, laporan per iterasi, solusi persediaan |
 | `AOM_T2_Slide_Kelompok.tex` / `.pdf` | Slide presentasi (Beamer) |
 | `outputs/ringkasan_laporan.md` | Ringkasan laporan otomatis: lingkungan, pseudocode, dan semua tabel hasil |
 | `outputs/laporan_iterasi_*.csv.gz` | Log statistik dan uji Wilcoxon pada **setiap iterasi** (benchmark & persediaan) |
-| `outputs/figures/` | Seluruh gambar 300 dpi: kontur, heatmap & interaksi ANOVA tuning, kurva konvergensi, p-value per iterasi, diagnostik kendala |
+| `outputs/figures/` | Seluruh gambar 300 dpi: kontur (dengan titik solusi tiap algoritma), heatmap & interaksi ANOVA tuning, desain & permukaan respons RSM-CCD, konfirmasi RSM vs grid, kurva konvergensi, p-value per iterasi, diagnostik kendala |
 | `P14_Kode_Dasar_DE_PSO.ipynb` | Kode dasar DE & PSO dari materi Minggu 14 (acuan) |
 | `P14_Hands-on_ACO_TSP.ipynb` | Kode dasar hands-on ACO untuk TSP (acuan) |
 
@@ -28,15 +28,24 @@ Repositori untuk mata kuliah **TI 4006 Algoritma Optimisasi dan Metaheuristik**.
    - Uji Friedman.
    - **ANOVA dua arah** (respons $\log_{10}(1+f)$, beserta uji asumsi Levene dan Shapiro-Wilk).
    - Uji Wilcoxon dengan p-value.
+   - **RSM dengan CCD** *inscribed* rotatable (9 titik × 5 seed):
+     - model kuadratik, ANOVA regresi, dan uji *lack-of-fit*;
+     - optimum *desirability* gabungan Rosenbrock & Rastrigin;
+     - uji konfirmasi melawan setelan grid search pada seed baru 11–20;
+     - fungsi RSM dipakai ulang untuk SPSRDEMMS di Tahap 4.
 3. **Tahap 3 — Eksperimen benchmark**: 4 fungsi × $n \in \{10, 30\}$ × 10 seed, anggaran $10.000 \cdot n$ evaluasi, ditutup uji Wilcoxon DE vs PSO (`+`/`-`/`≈`).
 4. **Tahap 4 — Modifikasi SPSRDEMMS**
    - Alasan teoretis, hasil, dan uji Wilcoxon terhadap DE dan PSO.
+   - **RSM-CCD SPSRDEMMS** pada faktor $\tau_F \in [0{,}1; 0{,}9]$ dan $\tau_{CR} \in [0{,}05; 0{,}5]$, dibandingkan dengan setelan literatur ($\tau_F = 0{,}65$, $\tau_{CR} = 0{,}14$) pada seed 11–20.
+   - **Titik solusi akhir tiap algoritma pada kontur** (run ulang $n = 2$, 20.000 evaluasi, 10 seed).
    - **Laporan per iterasi**: statistik lintas seed dan uji Wilcoxon + p-value pada setiap iterasi (1 iterasi = 1 generasi DE = 50 evaluasi).
 5. **Tahap 5 — Kasus persediaan $(Q, r)$**
    - Diagnostik empat skenario penanganan kendala.
    - Aturan kelayakan Deb + batas pantul, dengan verifikasi kelayakan `<= 1e-9`.
    - Gap terhadap nilai acuan 162.976,72 dan pembanding Hadley-Whitin.
    - Laporan per iterasi.
+   - **Uji setelan RSM-CCD ketiga algoritma pada kasus persediaan** (protokol sama, seed 1–10), dengan uji Wilcoxon RSM vs inisial.
+   - **Rekap waktu komputasi**: grid search vs RSM-CCD, uji konfirmasi, dan persediaan (total, rata-rata, SD, min, maks per run, serta waktu dinding).
 6. **Tahap 6 — Ekspor**: CSV, Excel, ringkasan Markdown, dan gambar.
 7. **Tahap 7 — Verifikasi otomatis** kedelapan butir *Daftar Periksa Tugas 2*. Sel ini gagal dengan `AssertionError` bila ada butir yang tidak terpenuhi.
 
@@ -48,12 +57,12 @@ Kebutuhan: Python 3.11+ dengan `numpy`, `scipy`, `pandas`, `matplotlib`, `openpy
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 AOM_T2_Program_Kelompok.ipynb
 ```
 
-Notebook juga bisa dijalankan sel demi sel dari atas (*Run All*). Satu eksekusi penuh memakan waktu sekitar 7 menit. Seluruh luaran (CSV, XLSX, `outputs/`) dibuat ulang secara otomatis.
+Notebook juga bisa dijalankan sel demi sel dari atas (*Run All*). Satu eksekusi penuh memakan waktu sekitar 10 menit. Seluruh luaran (CSV, XLSX, `outputs/`) dibuat ulang secara otomatis.
 
 ## Aturan yang Dipatuhi
 
 - **Tanpa library DE/PSO siap pakai**: semua algoritma ditulis sendiri dengan NumPy. SciPy hanya dipakai untuk uji statistik (`ranksums`, `rankdata`, `friedmanchisquare`, `f_oneway`, `levene`, `shapiro`, distribusi `f`) dan fungsi distribusi normal pada model persediaan.
-- **Reproducibility**: setiap run memakai `np.random.default_rng(seed)`, dengan seed `1..5` untuk tuning dan `1..10` untuk eksperimen. Nilai hasil identik bit per bit saat dijalankan ulang; yang berbeda hanya kolom waktu.
+- **Reproducibility**: setiap run memakai `np.random.default_rng(seed)`, dengan seed `1..5` untuk tuning & RSM, `1..10` untuk eksperimen, dan `11..20` untuk uji konfirmasi RSM. Nilai hasil identik bit per bit saat dijalankan ulang; yang berbeda hanya kolom waktu.
 - **Pseudocode selaras dengan kode**: pseudocode DE, PSO, dan SPSRDEMMS (termasuk penanganan batas) diperiksa otomatis terhadap *source code* di Tahap 7.
 
 ## Referensi
