@@ -14,9 +14,9 @@
 % ==============================================================================
 % IDENTITAS KELOMPOK (Silakan sesuaikan sebelum presentasi)
 % ==============================================================================
-\newcommand{\NomorKelompok}{Kelompok XX}
-\newcommand{\AnggotaSatu}{Nama Anggota 1 (NIM 1)}
-\newcommand{\AnggotaDua}{Nama Anggota 2 (NIM 2)}
+\newcommand{\NomorKelompok}{Kelompok 01}
+\newcommand{\AnggotaSatu}{Surya Lim (13423094)}
+\newcommand{\AnggotaDua}{Samuel Gibson Phang (14423011)}
 
 % ==============================================================================
 % TEMA & PALET WARNA ITB
@@ -362,7 +362,7 @@
         \item \textbf{Frekuensi randomisasi terpisah}: $F_{i,0}\sim U(0{,}1,1)$, $CR_{i,0}\sim U(0,1)$ lalu $\tau_F=0{,}65$ jauh lebih besar daripada $\tau_{CR}=0{,}14$ (Tabel 5) agar $CR$ sukses sempat merambat lintas generasi.
         \item \textbf{Reduksi populasi terjadwal} ($p_{\max}=4$): $NP = 100 \to 50 \to 25 \to 12$ via kompetisi berpasangan $(i, i+NP/2)$.
         \item \textbf{Subpopulasi terstruktur}: \texttt{mainpop} ($NP-6$, \texttt{rand/1} atau $75\%$ \texttt{rand/1} saat $NP<100$) dan \texttt{bestpop} ($NP_{\text{best}}=6$, \texttt{best/1}).
-        \item \textbf{Migrasi terjaga jarak}: terbaik \texttt{mainpop} masuk ke \texttt{bestpop} jika $|d-1|>d_\epsilon=0{,}5$.
+        \item \textbf{Migrasi terjaga kebaruan}: terbaik \texttt{mainpop} masuk ke \texttt{bestpop} jika $d<1-d_\epsilon=0{,}5$, dengan $d$ = proporsi koordinat yang sama dengan $xxchg$ (migrasi terakhir).
       \end{itemize}
     \end{column}
     \begin{column}{0.49\textwidth}
@@ -375,7 +375,7 @@
         \quad \texttt{bestpop} ($NP_{\text{best}}=6$): \texttt{best/1} di sekitar $x_{\text{best\_bp}}$\\
         \quad crossover binomial, batas, evaluasi $U$; ev $\gets$ ev + NP\\
         \quad seleksi (standar/Deb): pemenang wariskan $x, f, F_{\text{tr}}, CR_{\text{tr}}$\\
-        \quad \textbf{if} $\text{best}_{\text{main}}$ unggul $\land$ $|d-1|>0{,}5$: migrasi $\to \text{worst}_{\text{bp}}$\\
+        \quad \textbf{if} $\text{best}_{\text{main}}$ unggul $\land$ $d<0{,}5$: migrasi $\to \text{worst}_{\text{bp}}$\\
         \quad \textbf{if} ev $\ge (\text{fase}/4)\cdot\text{anggaran}$: reduksi $NP \gets NP//2$
       \end{block}
     \end{column}

@@ -4,7 +4,7 @@ Dokumen ini dihasilkan otomatis dari `AOM_T2_Program_Kelompok.ipynb`.
 
 ## 1. Spesifikasi Lingkungan & Konfigurasi Reproducibility
 
-- **Waktu Eksekusi**: 2026-12-09 22:48:41
+- **Waktu Eksekusi**: 2026-12-09 23:25:36
 - **Python**: `3.13.5` | **Platform**: `Windows-11-10.0.26300-SP0`
 - **Prosesor**: `Intel64 Family 6 Model 154 Stepping 3, GenuineIntel` (`20` logical cores)
 - **Versi Library**: NumPy `2.3.4`, SciPy `1.18.0`, Matplotlib `3.10.0`, Pandas `2.2.3`, OpenPyXL `3.1.5`
@@ -67,7 +67,8 @@ Selama evaluasi + NP <= anggaran:
   Mutasi bestpop (n_main..NP-1): best/1 (basis x_best_bp dengan dua vektor berbeda dari bestpop)
   Crossover binomial (CR_trial, j_rand) & batas domain -> U; evaluasi f(U); evaluasi <- evaluasi + NP
   Seleksi satu-lawan-satu (atau Deb jika berkendala): pemenang memperbarui pop[i], fit[i], F[i] <- F_trial[i], CR[i] <- CR_trial[i]
-  Migrasi (Algoritma 1 & Pers. 8): jika terbaik(mainpop) lebih baik dari terbaik(bestpop) dan |d - 1| > d_eps,
+  Migrasi (Algoritma 1 & adaptasi Pers. 8): jika terbaik(mainpop) lebih baik dari terbaik(bestpop) dan d < 1 - d_eps,
+    dengan d = proporsi koordinat terbaik(mainpop) yang identik (|selisih| <= 1e-12) dengan xxchg,
     salin terbaik(mainpop) ke anggota terburuk bestpop dan perbarui xxchg
   Pengurangan populasi (Pers. 7): jika fase_idx < p_max dan evaluasi >= (fase_idx*anggaran)/p_max:
     NP_baru <- NP // 2; adu pop[i] vs pop[i + NP_baru] (plus sisa jika NP ganjil); NP <- NP_baru; fase_idx <- fase_idx + 1
@@ -93,6 +94,38 @@ Kandidat A lebih baik dari B jika salah satu terpenuhi:
 | PSO | Rosenbrock (5 seed) | 36.6400 | 1.3403e-05 | True |
 | PSO | Rastrigin (5 seed) | 28.1669 | 4.4352e-04 | True |
 | PSO | Gabungan Ros+Ras (10 blok) | 54.9458 | 4.5233e-09 | True |
+
+### ANOVA Dua Arah pada Grid Search (respons log10(1+f), 5 seed sebagai replikasi, alpha = 0.05)
+| Algoritma | Fungsi | Sumber | SS | df | MS | F | p-value | eta2_parsial | Signifikan (alpha=0.05) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| DE | Rosenbrock | F | 2.315 | 2 | 1.158 | 187.2 | 9.4803e-20 | 0.9123 | True |
+| DE | Rosenbrock | CR | 0.1914 | 2 | 0.09568 | 15.47 | 1.4171e-05 | 0.4622 | True |
+| DE | Rosenbrock | F x CR | 1.669 | 4 | 0.4172 | 67.44 | 3.1897e-16 | 0.8823 | True |
+| DE | Rosenbrock | Galat | 0.2227 | 36 | 0.006185 | NaN | NaN | NaN | False |
+| DE | Rosenbrock | Total | 4.398 | 44 | NaN | NaN | NaN | NaN | False |
+| DE | Rastrigin | F | 0.5807 | 2 | 0.2903 | 5.919 | 0.005989 | 0.2475 | True |
+| DE | Rastrigin | CR | 4.176 | 2 | 2.088 | 42.57 | 3.2650e-10 | 0.7028 | True |
+| DE | Rastrigin | F x CR | 1.161 | 4 | 0.2903 | 5.919 | 9.1098e-04 | 0.3968 | True |
+| DE | Rastrigin | Galat | 1.766 | 36 | 0.04905 | NaN | NaN | NaN | False |
+| DE | Rastrigin | Total | 7.684 | 44 | NaN | NaN | NaN | NaN | False |
+| PSO | Rosenbrock | w | 14.53 | 2 | 7.266 | 45.74 | 1.3049e-10 | 0.7176 | True |
+| PSO | Rosenbrock | c1 | 0.3078 | 2 | 0.1539 | 0.9689 | 0.3892 | 0.05108 | False |
+| PSO | Rosenbrock | w x c1 | 39.11 | 4 | 9.779 | 61.55 | 1.3364e-15 | 0.8724 | True |
+| PSO | Rosenbrock | Galat | 5.719 | 36 | 0.1589 | NaN | NaN | NaN | False |
+| PSO | Rosenbrock | Total | 59.68 | 44 | NaN | NaN | NaN | NaN | False |
+| PSO | Rastrigin | w | 1.532 | 2 | 0.766 | 16.83 | 6.9079e-06 | 0.4832 | True |
+| PSO | Rastrigin | c1 | 0.5192 | 2 | 0.2596 | 5.704 | 0.007047 | 0.2406 | True |
+| PSO | Rastrigin | w x c1 | 5.264 | 4 | 1.316 | 28.92 | 8.4224e-11 | 0.7626 | True |
+| PSO | Rastrigin | Galat | 1.638 | 36 | 0.04551 | NaN | NaN | NaN | False |
+| PSO | Rastrigin | Total | 8.954 | 44 | NaN | NaN | NaN | NaN | False |
+
+### Uji Asumsi ANOVA (Levene, Shapiro-Wilk residual) & ANOVA Satu Arah 9 Konfigurasi
+| Algoritma | Fungsi | F_satu_arah (9 konfigurasi) | p_satu_arah | Levene_W | p_Levene | Shapiro_W_residual | p_Shapiro | Varians homogen (p>=0.05) | Residual normal (p>=0.05) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| DE | Rosenbrock | 84.38 | 5.4838e-21 | 2.054 | 0.06729 | 0.8867 | 3.7524e-04 | True | False |
+| DE | Rastrigin | 15.08 | 2.0338e-09 | 7.41 | 8.6946e-06 | 0.7693 | 5.3499e-07 | False | False |
+| PSO | Rosenbrock | 42.45 | 4.6527e-16 | 2.025 | 0.0712 | 0.9224 | 0.005101 | True | False |
+| PSO | Rastrigin | 20.09 | 3.9747e-11 | 1.598 | 0.1599 | 0.9624 | 0.1501 | True | True |
 
 ### Grid Search DE (NP = 50) + Uji Wilcoxon Rank-Sum (p-value vs Setelan Terpilih)
 | F | CR | Rosenbrock_rata | Rosenbrock_median | p_Ros | Sig_Ros | Rastrigin_rata | Rastrigin_median | p_Ras | Sig_Ras | rank_gabungan |
@@ -129,30 +162,30 @@ Kandidat A lebih baik dari B jika salah satu terpenuhi:
 ### Ringkasan Statistik Benchmark (DE, PSO, SPSRDEMMS)
 | Fungsi | n | Algoritma | terbaik | rata | median | terburuk | sd | waktu_rata | seed_median |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Sphere | 10 | DE | 2.8736e-71 | 4.1566e-70 | 3.4013e-70 | 1.0180e-69 | 3.6734e-70 | 0.1742 | 9 |
-| Sphere | 10 | PSO | 2.9509e-161 | 4.4639e-158 | 2.9791e-159 | 4.0110e-157 | 1.2544e-157 | 0.1089 | 6 |
-| Sphere | 10 | SPSRDEMMS | 2.3609e-78 | 1.3047e-72 | 5.2169e-75 | 9.2410e-72 | 3.0070e-72 | 1.1067 | 4 |
-| Rosenbrock | 10 | DE | 0.0024 | 0.0714 | 0.0076 | 0.3512 | 0.1322 | 0.1970 | 5 |
-| Rosenbrock | 10 | PSO | 8.0784e-04 | 0.8065 | 0.0049 | 4.0279 | 1.6879 | 0.1373 | 3 |
-| Rosenbrock | 10 | SPSRDEMMS | 1.3646e-23 | 1.1821e-18 | 1.2792e-20 | 1.1252e-17 | 3.5399e-18 | 0.6930 | 9 |
-| Rastrigin | 10 | DE | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.1874 | 6 |
-| Rastrigin | 10 | PSO | 0.9950 | 7.0642 | 4.9748 | 15.9193 | 4.6538 | 0.1212 | 8 |
-| Rastrigin | 10 | SPSRDEMMS | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.6187 | 6 |
-| Ackley | 10 | DE | 4.4409e-16 | 3.6415e-15 | 3.9968e-15 | 3.9968e-15 | 1.1235e-15 | 0.1915 | 5 |
-| Ackley | 10 | PSO | 3.9968e-15 | 3.9968e-15 | 3.9968e-15 | 3.9968e-15 | 0.0000 | 0.1472 | 6 |
-| Ackley | 10 | SPSRDEMMS | 3.9968e-15 | 3.9968e-15 | 3.9968e-15 | 3.9968e-15 | 0.0000 | 0.6550 | 6 |
-| Sphere | 30 | DE | 6.0937e-49 | 3.9644e-48 | 3.7243e-48 | 8.1998e-48 | 2.0991e-48 | 0.5049 | 7 |
-| Sphere | 30 | PSO | 1.2835e-173 | 1.8695e-151 | 6.3544e-163 | 1.8695e-150 | 5.9119e-151 | 0.3968 | 7 |
-| Sphere | 30 | SPSRDEMMS | 3.0890e-77 | 5.4206e-73 | 1.5082e-75 | 3.5638e-72 | 1.2078e-72 | 2.0583 | 7 |
-| Rosenbrock | 30 | DE | 8.9534 | 9.4664 | 9.4783 | 9.8275 | 0.2547 | 0.5678 | 10 |
-| Rosenbrock | 30 | PSO | 1.2232e-05 | 310.1243 | 0.1971 | 3018.5837 | 951.9138 | 0.5061 | 2 |
-| Rosenbrock | 30 | SPSRDEMMS | 1.3193e-07 | 2.1716e-04 | 3.5756e-05 | 0.0017 | 5.1191e-04 | 2.2487 | 8 |
-| Rastrigin | 30 | DE | 91.5442 | 106.6262 | 107.8653 | 118.1081 | 9.8394 | 0.6668 | 3 |
-| Rastrigin | 30 | PSO | 55.7176 | 77.0096 | 77.1091 | 114.4198 | 20.8767 | 0.4673 | 9 |
-| Rastrigin | 30 | SPSRDEMMS | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 1.8464 | 6 |
-| Ackley | 30 | DE | 3.9968e-15 | 5.4179e-15 | 3.9968e-15 | 7.5495e-15 | 1.8346e-15 | 0.6388 | 7 |
-| Ackley | 30 | PSO | 1.4655e-14 | 1.6552 | 1.5740 | 3.2843 | 0.8903 | 1.0285 | 9 |
-| Ackley | 30 | SPSRDEMMS | 3.9968e-15 | 4.7073e-15 | 3.9968e-15 | 7.5495e-15 | 1.4980e-15 | 2.0318 | 8 |
+| Sphere | 10 | DE | 2.8736e-71 | 4.1566e-70 | 3.4013e-70 | 1.0180e-69 | 3.6734e-70 | 0.1877 | 9 |
+| Sphere | 10 | PSO | 2.9509e-161 | 4.4639e-158 | 2.9791e-159 | 4.0110e-157 | 1.2544e-157 | 0.1348 | 6 |
+| Sphere | 10 | SPSRDEMMS | 2.3609e-78 | 1.3047e-72 | 5.2169e-75 | 9.2410e-72 | 3.0070e-72 | 1.1676 | 4 |
+| Rosenbrock | 10 | DE | 0.0024 | 0.0714 | 0.0076 | 0.3512 | 0.1322 | 0.2375 | 5 |
+| Rosenbrock | 10 | PSO | 8.0784e-04 | 0.8065 | 0.0049 | 4.0279 | 1.6879 | 0.1512 | 3 |
+| Rosenbrock | 10 | SPSRDEMMS | 1.3646e-23 | 1.1821e-18 | 1.2792e-20 | 1.1252e-17 | 3.5399e-18 | 1.4246 | 9 |
+| Rastrigin | 10 | DE | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.2369 | 6 |
+| Rastrigin | 10 | PSO | 0.9950 | 7.0642 | 4.9748 | 15.9193 | 4.6538 | 0.1459 | 8 |
+| Rastrigin | 10 | SPSRDEMMS | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 1.0259 | 6 |
+| Ackley | 10 | DE | 4.4409e-16 | 3.6415e-15 | 3.9968e-15 | 3.9968e-15 | 1.1235e-15 | 0.2297 | 5 |
+| Ackley | 10 | PSO | 3.9968e-15 | 3.9968e-15 | 3.9968e-15 | 3.9968e-15 | 0.0000 | 0.1938 | 6 |
+| Ackley | 10 | SPSRDEMMS | 3.9968e-15 | 3.9968e-15 | 3.9968e-15 | 3.9968e-15 | 0.0000 | 0.6457 | 6 |
+| Sphere | 30 | DE | 6.0937e-49 | 3.9644e-48 | 3.7243e-48 | 8.1998e-48 | 2.0991e-48 | 0.5790 | 7 |
+| Sphere | 30 | PSO | 1.2835e-173 | 1.8695e-151 | 6.3544e-163 | 1.8695e-150 | 5.9119e-151 | 0.4576 | 7 |
+| Sphere | 30 | SPSRDEMMS | 3.0890e-77 | 5.4206e-73 | 1.5082e-75 | 3.5638e-72 | 1.2078e-72 | 2.3552 | 7 |
+| Rosenbrock | 30 | DE | 8.9534 | 9.4664 | 9.4783 | 9.8275 | 0.2547 | 0.6781 | 10 |
+| Rosenbrock | 30 | PSO | 1.2232e-05 | 310.1243 | 0.1971 | 3018.5837 | 951.9138 | 0.4301 | 2 |
+| Rosenbrock | 30 | SPSRDEMMS | 1.3193e-07 | 2.1716e-04 | 3.5756e-05 | 0.0017 | 5.1191e-04 | 2.5973 | 8 |
+| Rastrigin | 30 | DE | 91.5442 | 106.6262 | 107.8653 | 118.1081 | 9.8394 | 0.6220 | 3 |
+| Rastrigin | 30 | PSO | 55.7176 | 77.0096 | 77.1091 | 114.4198 | 20.8767 | 0.4333 | 9 |
+| Rastrigin | 30 | SPSRDEMMS | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 2.6869 | 6 |
+| Ackley | 30 | DE | 3.9968e-15 | 5.4179e-15 | 3.9968e-15 | 7.5495e-15 | 1.8346e-15 | 0.5657 | 7 |
+| Ackley | 30 | PSO | 1.4655e-14 | 1.6552 | 1.5740 | 3.2843 | 0.8903 | 0.6729 | 9 |
+| Ackley | 30 | SPSRDEMMS | 3.9968e-15 | 4.7073e-15 | 3.9968e-15 | 7.5495e-15 | 1.4980e-15 | 2.8150 | 8 |
 
 ### Uji Wilcoxon Rank-Sum + p-value (alpha = 0.05; `+` berarti kiri lebih baik, `-` kanan lebih baik, `≈` tidak signifikan)
 | Fungsi | n | DE vs PSO (p) | DE vs PSO | SPSRDEMMS vs DE (p) | SPSRDEMMS vs DE | SPSRDEMMS vs PSO (p) | SPSRDEMMS vs PSO |
@@ -165,6 +198,89 @@ Kandidat A lebih baik dari B jika salah satu terpenuhi:
 | Rosenbrock | 30 | 0.0233 | - | 1.5705e-04 | + | 0.0012 | + |
 | Rastrigin | 30 | 0.0041 | - | 1.5705e-04 | + | 1.5705e-04 | + |
 | Ackley | 30 | 1.5705e-04 | + | 0.4497 | ≈ | 1.5705e-04 | + |
+
+### Uji Wilcoxon per Iterasi (1 iterasi = 50 evaluasi; cuplikan [1, 10, 25, 50, 75, 100]% anggaran)
+| Fungsi | n | iterasi | evaluasi | persen_anggaran | DE vs PSO (p) | DE vs PSO | SPSRDEMMS vs DE (p) | SPSRDEMMS vs DE | SPSRDEMMS vs PSO (p) | SPSRDEMMS vs PSO |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Sphere | 10 | 20 | 1000 | 1 | 1.5705e-04 | - | 0.1509 | ≈ | 1.5705e-04 | - |
+| Sphere | 10 | 200 | 10000 | 10 | 1.5705e-04 | - | 1.5705e-04 | - | 1.5705e-04 | - |
+| Sphere | 10 | 500 | 25000 | 25 | 1.5705e-04 | - | 1.5705e-04 | - | 1.5705e-04 | - |
+| Sphere | 10 | 1000 | 50000 | 50 | 1.5705e-04 | - | 3.8106e-04 | + | 1.5705e-04 | - |
+| Sphere | 10 | 1500 | 75000 | 75 | 1.5705e-04 | - | 1.5705e-04 | + | 1.5705e-04 | - |
+| Sphere | 10 | 2000 | 100000 | 100 | 1.5705e-04 | - | 1.5705e-04 | + | 1.5705e-04 | - |
+| Rosenbrock | 10 | 20 | 1000 | 1 | 1.5705e-04 | - | 0.9397 | ≈ | 1.5705e-04 | - |
+| Rosenbrock | 10 | 200 | 10000 | 10 | 1.5705e-04 | - | 0.02334 | - | 1.5705e-04 | - |
+| Rosenbrock | 10 | 500 | 25000 | 25 | 0.003197 | - | 0.005159 | - | 3.8106e-04 | - |
+| Rosenbrock | 10 | 1000 | 50000 | 50 | 0.02334 | - | 1.5705e-04 | + | 2.1218e-04 | + |
+| Rosenbrock | 10 | 1500 | 75000 | 75 | 0.02334 | - | 1.5705e-04 | + | 1.5705e-04 | + |
+| Rosenbrock | 10 | 2000 | 100000 | 100 | 0.4963 | ≈ | 1.5705e-04 | + | 1.5705e-04 | + |
+| Rastrigin | 10 | 20 | 1000 | 1 | 1.5705e-04 | - | 0.01017 | - | 1.5705e-04 | - |
+| Rastrigin | 10 | 200 | 10000 | 10 | 2.8512e-04 | - | 1.5705e-04 | + | 0.4497 | ≈ |
+| Rastrigin | 10 | 500 | 25000 | 25 | 0.02334 | - | 1.5705e-04 | + | 2.1218e-04 | + |
+| Rastrigin | 10 | 1000 | 50000 | 50 | 0.5453 | ≈ | 1.5705e-04 | + | 1.5705e-04 | + |
+| Rastrigin | 10 | 1500 | 75000 | 75 | 1.5705e-04 | + | 0.008151 | + | 1.5705e-04 | + |
+| Rastrigin | 10 | 2000 | 100000 | 100 | 1.5705e-04 | + | 1 | ≈ | 1.5705e-04 | + |
+| Ackley | 10 | 20 | 1000 | 1 | 1.5705e-04 | - | 0.7624 | ≈ | 1.5705e-04 | - |
+| Ackley | 10 | 200 | 10000 | 10 | 1.5705e-04 | - | 1.5705e-04 | - | 1.5705e-04 | - |
+| Ackley | 10 | 500 | 25000 | 25 | 1.5705e-04 | - | 1.5705e-04 | - | 1.5705e-04 | - |
+| Ackley | 10 | 1000 | 50000 | 50 | 0.7055 | ≈ | 1 | ≈ | 0.7055 | ≈ |
+| Ackley | 10 | 1500 | 75000 | 75 | 0.4727 | ≈ | 0.7055 | ≈ | 0.7055 | ≈ |
+| Ackley | 10 | 2000 | 100000 | 100 | 0.7055 | ≈ | 0.7055 | ≈ | 1 | ≈ |
+| Sphere | 30 | 60 | 3000 | 1 | 1.5705e-04 | - | 0.0821 | ≈ | 1.5705e-04 | - |
+| Sphere | 30 | 600 | 30000 | 10 | 1.5705e-04 | - | 0.2568 | ≈ | 1.5705e-04 | - |
+| Sphere | 30 | 1500 | 75000 | 25 | 1.5705e-04 | - | 0.2265 | ≈ | 1.5705e-04 | - |
+| Sphere | 30 | 3000 | 150000 | 50 | 1.5705e-04 | - | 1.5705e-04 | + | 1.5705e-04 | - |
+| Sphere | 30 | 4500 | 225000 | 75 | 1.5705e-04 | - | 1.5705e-04 | + | 1.5705e-04 | - |
+| Sphere | 30 | 6000 | 300000 | 100 | 1.5705e-04 | - | 1.5705e-04 | + | 1.5705e-04 | - |
+| Rosenbrock | 30 | 60 | 3000 | 1 | 1.5705e-04 | - | 0.005159 | + | 1.5705e-04 | - |
+| Rosenbrock | 30 | 600 | 30000 | 10 | 0.002497 | - | 0.001152 | + | 0.002497 | - |
+| Rosenbrock | 30 | 1500 | 75000 | 25 | 0.1306 | ≈ | 0.01261 | - | 0.06964 | ≈ |
+| Rosenbrock | 30 | 3000 | 150000 | 50 | 0.02334 | - | 0.02334 | + | 0.3643 | ≈ |
+| Rosenbrock | 30 | 4500 | 225000 | 75 | 0.02334 | - | 1.5705e-04 | + | 5.0654e-04 | + |
+| Rosenbrock | 30 | 6000 | 300000 | 100 | 0.02334 | - | 1.5705e-04 | + | 0.001152 | + |
+| Rastrigin | 30 | 60 | 3000 | 1 | 1.5705e-04 | - | 2.8512e-04 | + | 1.5705e-04 | - |
+| Rastrigin | 30 | 600 | 30000 | 10 | 1.5705e-04 | - | 1.5705e-04 | + | 1.5705e-04 | + |
+| Rastrigin | 30 | 1500 | 75000 | 25 | 1.5705e-04 | - | 1.5705e-04 | + | 1.5705e-04 | + |
+| Rastrigin | 30 | 3000 | 150000 | 50 | 1.5705e-04 | - | 1.5705e-04 | + | 1.5705e-04 | + |
+| Rastrigin | 30 | 4500 | 225000 | 75 | 0.001152 | - | 1.5705e-04 | + | 1.5705e-04 | + |
+| Rastrigin | 30 | 6000 | 300000 | 100 | 0.004072 | - | 1.5705e-04 | + | 1.5705e-04 | + |
+| Ackley | 30 | 60 | 3000 | 1 | 1.5705e-04 | - | 0.001152 | + | 1.5705e-04 | - |
+| Ackley | 30 | 600 | 30000 | 10 | 0.01017 | + | 0.05878 | ≈ | 0.002497 | + |
+| Ackley | 30 | 1500 | 75000 | 25 | 0.002497 | + | 0.05878 | ≈ | 0.002497 | + |
+| Ackley | 30 | 3000 | 150000 | 50 | 0.002497 | + | 1.5705e-04 | + | 1.5705e-04 | + |
+| Ackley | 30 | 4500 | 225000 | 75 | 1.5705e-04 | + | 0.05878 | ≈ | 1.5705e-04 | + |
+| Ackley | 30 | 6000 | 300000 | 100 | 1.5705e-04 | + | 0.4497 | ≈ | 1.5705e-04 | + |
+
+### Ringkasan Wilcoxon Seluruh Iterasi (Benchmark)
+| Fungsi | n | Pasangan | Iterasi diuji | Iterasi signifikan (%) | Iterasi '+' (%) | Iterasi '-' (%) | p min | p akhir | Tanda akhir | Signifikan stabil sejak evaluasi |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Sphere | 10 | DE vs PSO | 1999 | 100 | 0 | 100 | 1.5705e-04 | 1.5705e-04 | - | 100 |
+| Sphere | 10 | SPSRDEMMS vs DE | 1999 | 97.5 | 65.78 | 31.72 | 1.5705e-04 | 1.5705e-04 | + | 3.435e+04 |
+| Sphere | 10 | SPSRDEMMS vs PSO | 1999 | 100 | 0 | 100 | 1.5705e-04 | 1.5705e-04 | - | 100 |
+| Rosenbrock | 10 | DE vs PSO | 1999 | 91 | 0 | 91 | 1.5705e-04 | 0.4963 | ≈ | NaN |
+| Rosenbrock | 10 | SPSRDEMMS vs DE | 1999 | 94.65 | 67.93 | 26.71 | 1.5705e-04 | 1.5705e-04 | + | 3.215e+04 |
+| Rosenbrock | 10 | SPSRDEMMS vs PSO | 1999 | 94.35 | 53.73 | 40.62 | 1.5705e-04 | 1.5705e-04 | + | 4.635e+04 |
+| Rastrigin | 10 | DE vs PSO | 1999 | 73.34 | 41.52 | 31.82 | 1.5705e-04 | 1.5705e-04 | + | 5.855e+04 |
+| Rastrigin | 10 | SPSRDEMMS vs DE | 1999 | 74.64 | 73.49 | 1.151 | 1.5705e-04 | 1 | ≈ | NaN |
+| Rastrigin | 10 | SPSRDEMMS vs PSO | 1999 | 90.6 | 83.09 | 7.504 | 1.5705e-04 | 1.5705e-04 | + | 1.7e+04 |
+| Ackley | 10 | DE vs PSO | 1999 | 43.57 | 0 | 43.57 | 1.5705e-04 | 0.7055 | ≈ | NaN |
+| Ackley | 10 | SPSRDEMMS vs DE | 1999 | 39.27 | 9.455 | 29.81 | 1.5705e-04 | 0.7055 | ≈ | NaN |
+| Ackley | 10 | SPSRDEMMS vs PSO | 1999 | 42.07 | 0 | 42.07 | 1.5705e-04 | 1 | ≈ | NaN |
+| Sphere | 30 | DE vs PSO | 5999 | 100 | 0 | 100 | 1.5705e-04 | 1.5705e-04 | - | 100 |
+| Sphere | 30 | SPSRDEMMS vs DE | 5999 | 78.03 | 78.03 | 0 | 1.5705e-04 | 1.5705e-04 | + | 7.515e+04 |
+| Sphere | 30 | SPSRDEMMS vs PSO | 5999 | 100 | 0 | 100 | 1.5705e-04 | 1.5705e-04 | - | 100 |
+| Rosenbrock | 30 | DE vs PSO | 5999 | 80.88 | 0 | 80.88 | 1.5705e-04 | 0.02334 | - | 9.845e+04 |
+| Rosenbrock | 30 | SPSRDEMMS vs DE | 5999 | 82.58 | 80.55 | 2.034 | 1.5705e-04 | 1.5705e-04 | + | 8.905e+04 |
+| Rosenbrock | 30 | SPSRDEMMS vs PSO | 5999 | 57.08 | 38.27 | 18.8 | 1.5705e-04 | 0.001152 | + | 1.8525e+05 |
+| Rastrigin | 30 | DE vs PSO | 5999 | 100 | 0 | 100 | 1.5705e-04 | 0.004072 | - | 100 |
+| Rastrigin | 30 | SPSRDEMMS vs DE | 5999 | 99.33 | 99.33 | 0 | 1.5705e-04 | 1.5705e-04 | + | 2300 |
+| Rastrigin | 30 | SPSRDEMMS vs PSO | 5999 | 97.97 | 92.33 | 5.634 | 1.5705e-04 | 1.5705e-04 | + | 2.31e+04 |
+| Ackley | 30 | DE vs PSO | 5999 | 98.5 | 91.1 | 7.401 | 1.5705e-04 | 1.5705e-04 | + | 2.68e+04 |
+| Ackley | 30 | SPSRDEMMS vs DE | 5999 | 47.81 | 47.81 | 0 | 1.5705e-04 | 0.4497 | ≈ | NaN |
+| Ackley | 30 | SPSRDEMMS vs PSO | 5999 | 99.1 | 91.9 | 7.201 | 1.5705e-04 | 1.5705e-04 | + | 2.44e+04 |
+
+Log lengkap setiap iterasi: `outputs/laporan_iterasi_benchmark_statistik.csv.gz` dan `outputs/laporan_iterasi_benchmark_wilcoxon.csv.gz`.
+
 
 ## 6. Kasus Kebijakan Persediaan (Q, r) Berkendala (Tahap 5: 10 seed, 50.000 evaluasi)
 
@@ -188,18 +304,18 @@ Kandidat A lebih baik dari B jika salah satu terpenuhi:
 ### Diagnostik Penanganan Kendala & Batas (4 Skenario)
 | Skenario | Algoritma | Layak (%) | TC Terbaik (Layak) | TC Rata-rata (Layak) | Gap Terbaik (%) | CV Rata-rata | Waktu Rata (s) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Penalti Linier (R=1e7) + Proyeksi | DE | 100.00 | 1.6325e+05 | 1.6332e+05 | 0.17 | 0.00 | 0.31 |
-| Penalti Linier (R=1e7) + Proyeksi | PSO | 100.00 | 3.7053e+05 | 1.0743e+06 | 127.35 | 0.00 | 0.25 |
-| Penalti Linier (R=1e7) + Proyeksi | SPSRDEMMS | 100.00 | 1.6303e+05 | 1.6308e+05 | 0.03 | 0.00 | 0.42 |
-| Penalti Kuadrat (R=1e10) + Proyeksi | DE | 80.00 | 1.6321e+05 | 1.6327e+05 | 0.14 | 2.8527e-06 | 0.15 |
-| Penalti Kuadrat (R=1e10) + Proyeksi | PSO | 40.00 | 7.8061e+05 | 8.7754e+05 | 378.97 | 7.1255e-06 | 0.16 |
-| Penalti Kuadrat (R=1e10) + Proyeksi | SPSRDEMMS | 70.00 | 1.6305e+05 | 1.6308e+05 | 0.04 | 3.8648e-06 | 0.40 |
+| Penalti Linier (R=1e7) + Proyeksi | DE | 100.00 | 1.6325e+05 | 1.6332e+05 | 0.17 | 0.00 | 0.19 |
+| Penalti Linier (R=1e7) + Proyeksi | PSO | 100.00 | 3.7053e+05 | 1.0743e+06 | 127.35 | 0.00 | 0.48 |
+| Penalti Linier (R=1e7) + Proyeksi | SPSRDEMMS | 100.00 | 1.6303e+05 | 1.6308e+05 | 0.03 | 0.00 | 1.13 |
+| Penalti Kuadrat (R=1e10) + Proyeksi | DE | 80.00 | 1.6321e+05 | 1.6327e+05 | 0.14 | 2.8527e-06 | 0.34 |
+| Penalti Kuadrat (R=1e10) + Proyeksi | PSO | 40.00 | 7.8061e+05 | 8.7754e+05 | 378.97 | 7.1255e-06 | 0.19 |
+| Penalti Kuadrat (R=1e10) + Proyeksi | SPSRDEMMS | 70.00 | 1.6305e+05 | 1.6308e+05 | 0.04 | 3.8648e-06 | 0.44 |
 | Aturan Deb + Proyeksi | DE | 100.00 | 1.6324e+05 | 1.6333e+05 | 0.16 | 0.00 | 0.20 |
-| Aturan Deb + Proyeksi | PSO | 100.00 | 7.9219e+05 | 1.4013e+06 | 386.08 | 0.00 | 0.24 |
-| Aturan Deb + Proyeksi | SPSRDEMMS | 100.00 | 1.6306e+05 | 1.6312e+05 | 0.05 | 0.00 | 0.49 |
-| Aturan Deb + Pantul | DE | 100.00 | 1.6322e+05 | 1.6332e+05 | 0.15 | 0.00 | 0.21 |
-| Aturan Deb + Pantul | PSO | 100.00 | 1.6302e+05 | 1.6315e+05 | 0.03 | 0.00 | 0.26 |
-| Aturan Deb + Pantul | SPSRDEMMS | 100.00 | 1.6304e+05 | 1.6311e+05 | 0.04 | 0.00 | 0.54 |
+| Aturan Deb + Proyeksi | PSO | 100.00 | 7.9219e+05 | 1.4013e+06 | 386.08 | 0.00 | 0.26 |
+| Aturan Deb + Proyeksi | SPSRDEMMS | 100.00 | 1.6306e+05 | 1.6312e+05 | 0.05 | 0.00 | 0.58 |
+| Aturan Deb + Pantul | DE | 100.00 | 1.6322e+05 | 1.6332e+05 | 0.15 | 0.00 | 0.23 |
+| Aturan Deb + Pantul | PSO | 100.00 | 1.6302e+05 | 1.6315e+05 | 0.03 | 0.00 | 0.31 |
+| Aturan Deb + Pantul | SPSRDEMMS | 100.00 | 1.6304e+05 | 1.6311e+05 | 0.04 | 0.00 | 0.65 |
 
 **Temuan Kunci Diagnostik**:
 1. **Penalti Kuadrat ($R=10^{10}$)** menurunkan kelayakan karena pada pelanggaran kecil $\epsilon \ll 1$, nilai $\epsilon^2 \ll \epsilon$ sehingga penalti $R\epsilon^2$ lebih kecil daripada penghematan biaya TC.
@@ -210,9 +326,9 @@ Kandidat A lebih baik dari B jika salah satu terpenuhi:
 ### Statistik Utama Kasus Persediaan (Aturan Kelayakan Deb + batas_pantul)
 | Algoritma | Layak (%) | TC Terbaik | Gap Terbaik (%) | TC Rata-rata | Gap Rata-rata (%) | TC Median | TC Terburuk | SD | Waktu Rata (s) | Seed Median |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| DE | 100.00 | 1.6322e+05 | 0.15 | 1.6332e+05 | 0.21 | 1.6333e+05 | 1.6340e+05 | 51.98 | 0.21 | 8 |
-| PSO | 100.00 | 1.6302e+05 | 0.03 | 1.6315e+05 | 0.11 | 1.6312e+05 | 1.6343e+05 | 137.67 | 0.27 | 8 |
-| SPSRDEMMS | 100.00 | 1.6304e+05 | 0.04 | 1.6311e+05 | 0.08 | 1.6310e+05 | 1.6326e+05 | 64.73 | 0.59 | 8 |
+| DE | 100.00 | 1.6322e+05 | 0.15 | 1.6332e+05 | 0.21 | 1.6333e+05 | 1.6340e+05 | 51.98 | 0.23 | 8 |
+| PSO | 100.00 | 1.6302e+05 | 0.03 | 1.6315e+05 | 0.11 | 1.6312e+05 | 1.6343e+05 | 137.67 | 0.30 | 8 |
+| SPSRDEMMS | 100.00 | 1.6304e+05 | 0.04 | 1.6311e+05 | 0.08 | 1.6310e+05 | 1.6326e+05 | 64.73 | 1.17 | 8 |
 
 ### Uji Wilcoxon Kasus Persediaan
 | Pasangan | Median A | Median B | Statistik (z) | p-value | Tanda |
@@ -220,6 +336,46 @@ Kandidat A lebih baik dari B jika salah satu terpenuhi:
 | DE vs PSO | 1.6333e+05 | 1.6312e+05 | 2.7969 | 0.0052 | - |
 | SPSRDEMMS vs DE | 1.6310e+05 | 1.6333e+05 | -3.7041 | 2.1218e-04 | + |
 | SPSRDEMMS vs PSO | 1.6310e+05 | 1.6312e+05 | 0.0000 | 1.0000 | ≈ |
+
+### Laporan per Iterasi Kasus Persediaan (cuplikan [1, 10, 25, 50, 75, 100]% anggaran)
+| Masalah | n | Algoritma | iterasi | evaluasi | persen_anggaran | n_layak | terbaik | rata | median | terburuk | sd | gap_rata_persen | gap_terbaik_persen |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Persediaan (Q,r) | 20 | DE | 10 | 500 | 1.00 | 0 | NaN | NaN | NaN | NaN | NaN | NaN | NaN |
+| Persediaan (Q,r) | 20 | DE | 100 | 5000 | 10.00 | 10 | 1.7725e+05 | 1.8125e+05 | 1.8148e+05 | 1.8616e+05 | 3214.36 | 11.21 | 8.76 |
+| Persediaan (Q,r) | 20 | DE | 250 | 12500 | 25.00 | 10 | 1.6621e+05 | 1.6708e+05 | 1.6716e+05 | 1.6834e+05 | 596.52 | 2.52 | 1.99 |
+| Persediaan (Q,r) | 20 | DE | 500 | 25000 | 50.00 | 10 | 1.6379e+05 | 1.6405e+05 | 1.6406e+05 | 1.6433e+05 | 195.39 | 0.66 | 0.50 |
+| Persediaan (Q,r) | 20 | DE | 750 | 37500 | 75.00 | 10 | 1.6344e+05 | 1.6352e+05 | 1.6352e+05 | 1.6366e+05 | 80.00 | 0.34 | 0.28 |
+| Persediaan (Q,r) | 20 | DE | 1000 | 50000 | 100.00 | 10 | 1.6322e+05 | 1.6332e+05 | 1.6333e+05 | 1.6340e+05 | 51.98 | 0.21 | 0.15 |
+| Persediaan (Q,r) | 20 | PSO | 10 | 500 | 1.00 | 8 | 2.4136e+05 | 3.0488e+05 | 3.1843e+05 | 3.7016e+05 | 49320.33 | 87.07 | 48.10 |
+| Persediaan (Q,r) | 20 | PSO | 100 | 5000 | 10.00 | 10 | 1.6390e+05 | 1.7212e+05 | 1.6447e+05 | 2.3103e+05 | 20874.09 | 5.61 | 0.57 |
+| Persediaan (Q,r) | 20 | PSO | 250 | 12500 | 25.00 | 10 | 1.6310e+05 | 1.6404e+05 | 1.6325e+05 | 1.7105e+05 | 2468.66 | 0.65 | 0.07 |
+| Persediaan (Q,r) | 20 | PSO | 500 | 25000 | 50.00 | 10 | 1.6303e+05 | 1.6318e+05 | 1.6316e+05 | 1.6343e+05 | 136.86 | 0.13 | 0.03 |
+| Persediaan (Q,r) | 20 | PSO | 750 | 37500 | 75.00 | 10 | 1.6302e+05 | 1.6316e+05 | 1.6313e+05 | 1.6343e+05 | 140.24 | 0.11 | 0.03 |
+| Persediaan (Q,r) | 20 | PSO | 1000 | 50000 | 100.00 | 10 | 1.6302e+05 | 1.6315e+05 | 1.6312e+05 | 1.6343e+05 | 137.67 | 0.11 | 0.03 |
+| Persediaan (Q,r) | 20 | SPSRDEMMS | 10 | 500 | 1.00 | 0 | NaN | NaN | NaN | NaN | NaN | NaN | NaN |
+| Persediaan (Q,r) | 20 | SPSRDEMMS | 100 | 5000 | 10.00 | 10 | 1.7844e+05 | 1.9162e+05 | 1.9292e+05 | 2.0406e+05 | 8884.21 | 17.58 | 9.49 |
+| Persediaan (Q,r) | 20 | SPSRDEMMS | 250 | 12500 | 25.00 | 10 | 1.6643e+05 | 1.6820e+05 | 1.6819e+05 | 1.7029e+05 | 1550.47 | 3.20 | 2.12 |
+| Persediaan (Q,r) | 20 | SPSRDEMMS | 500 | 25000 | 50.00 | 10 | 1.6309e+05 | 1.6316e+05 | 1.6312e+05 | 1.6331e+05 | 83.24 | 0.11 | 0.07 |
+| Persediaan (Q,r) | 20 | SPSRDEMMS | 750 | 37500 | 75.00 | 10 | 1.6304e+05 | 1.6312e+05 | 1.6310e+05 | 1.6326e+05 | 67.73 | 0.09 | 0.04 |
+| Persediaan (Q,r) | 20 | SPSRDEMMS | 1000 | 50000 | 100.00 | 10 | 1.6304e+05 | 1.6311e+05 | 1.6310e+05 | 1.6326e+05 | 64.73 | 0.08 | 0.04 |
+
+### Uji Wilcoxon per Iterasi Kasus Persediaan
+| Masalah | iterasi | evaluasi | persen_anggaran | DE vs PSO (p) | DE vs PSO | SPSRDEMMS vs DE (p) | SPSRDEMMS vs DE | SPSRDEMMS vs PSO (p) | SPSRDEMMS vs PSO |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Persediaan (Q,r) | 10 | 500 | 1 | 0.002497 | - | 1 | ≈ | 0.002497 | - |
+| Persediaan (Q,r) | 100 | 5000 | 10 | 0.002497 | - | 0.006502 | - | 0.002497 | - |
+| Persediaan (Q,r) | 250 | 12500 | 25 | 0.002497 | - | 0.1509 | ≈ | 0.002497 | - |
+| Persediaan (Q,r) | 500 | 25000 | 50 | 1.5705e-04 | - | 1.5705e-04 | + | 0.9397 | ≈ |
+| Persediaan (Q,r) | 750 | 37500 | 75 | 1.5705e-04 | - | 1.5705e-04 | + | 0.9397 | ≈ |
+| Persediaan (Q,r) | 1000 | 50000 | 100 | 0.005159 | - | 2.1218e-04 | + | 1 | ≈ |
+| Masalah | n | Pasangan | Iterasi diuji | Iterasi signifikan (%) | Iterasi '+' (%) | Iterasi '-' (%) | p min | p akhir | Tanda akhir | Signifikan stabil sejak evaluasi |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Persediaan (Q,r) | 20 | DE vs PSO | 999 | 98.2 | 0 | 98.2 | 1.5705e-04 | 0.005159 | - | 1800 |
+| Persediaan (Q,r) | 20 | SPSRDEMMS vs DE | 999 | 95.7 | 73.77 | 21.92 | 1.5705e-04 | 2.1218e-04 | + | 1.32e+04 |
+| Persediaan (Q,r) | 20 | SPSRDEMMS vs PSO | 999 | 37.64 | 0 | 37.64 | 6.6973e-04 | 1 | ≈ | NaN |
+
+Log lengkap setiap iterasi: `outputs/laporan_iterasi_persediaan_statistik.csv.gz` dan `outputs/laporan_iterasi_persediaan_wilcoxon.csv.gz`.
+
 
 ### Solusi Layak Terbaik 10 Barang (PSO, seed = 2)
 | Barang | k_kemasan | mu | Q_opt | r_opt | SS_opt | TC_Item | Gudang_m3 | Modal_RibuRp |
@@ -239,6 +395,12 @@ Kandidat A lebih baik dari B jika salah satu terpenuhi:
 
 ## 7. Daftar Berkas Gambar (300 dpi) di `outputs/figures/`
 
+- `outputs/figures/anova_interaksi_tuning.png`
+- `outputs/figures/kontur_ackley.png`
+- `outputs/figures/kontur_fungsi_benchmark.png`
+- `outputs/figures/kontur_rastrigin.png`
+- `outputs/figures/kontur_rosenbrock.png`
+- `outputs/figures/kontur_sphere.png`
 - `outputs/figures/konvergensi_ackley_n10.png`
 - `outputs/figures/konvergensi_ackley_n30.png`
 - `outputs/figures/konvergensi_benchmark_n10.png`
@@ -251,4 +413,7 @@ Kandidat A lebih baik dari B jika salah satu terpenuhi:
 - `outputs/figures/konvergensi_sphere_n10.png`
 - `outputs/figures/konvergensi_sphere_n30.png`
 - `outputs/figures/perbandingan_kendala_persediaan.png`
+- `outputs/figures/pvalue_iterasi_benchmark_n10.png`
+- `outputs/figures/pvalue_iterasi_benchmark_n30.png`
+- `outputs/figures/pvalue_iterasi_persediaan.png`
 - `outputs/figures/tuning_heatmap.png`
