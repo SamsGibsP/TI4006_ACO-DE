@@ -11,6 +11,7 @@ Repositori untuk mata kuliah **TI 4006 Algoritma Optimisasi dan Metaheuristik**.
 | `AOM_T2_Hasil_Kelompok.xlsx` | Seluruh tabel: hasil utama, tuning, Friedman, ANOVA, RSM-CCD (DE, PSO, SPSRDEMMS) dan ujinya pada persediaan, waktu komputasi, Wilcoxon, titik kontur, diagnostik kendala, laporan per iterasi, solusi persediaan |
 | `AOM_T2_Slide_Kelompok.tex` / `.pdf` | Slide presentasi (Beamer) |
 | `outputs/ringkasan_laporan.md` | Ringkasan laporan otomatis: lingkungan, pseudocode, dan semua tabel hasil |
+| `AOM_T2_Iterasi_Kelompok.xlsx` | Hasil **setiap iterasi** (1 baris = 50 evaluasi). Per fungsi × dimensi dan kasus persediaan: sheet `_Stat` (statistik lintas seed + p-value & tanda Wilcoxon) dan `_Seed` (nilai terbaik-sejauh-ini tiap seed). Lihat sheet `Petunjuk` |
 | `outputs/laporan_iterasi_*.csv.gz` | Log statistik dan uji Wilcoxon pada **setiap iterasi** (benchmark & persediaan) |
 | `outputs/figures/` | Seluruh gambar 300 dpi: kontur (dengan titik solusi tiap algoritma), heatmap & interaksi ANOVA tuning, desain & permukaan respons RSM-CCD, konfirmasi RSM vs grid, kurva konvergensi, p-value per iterasi, diagnostik kendala |
 | `P14_Kode_Dasar_DE_PSO.ipynb` | Kode dasar DE & PSO dari materi Minggu 14 (acuan) |
@@ -39,6 +40,7 @@ Repositori untuk mata kuliah **TI 4006 Algoritma Optimisasi dan Metaheuristik**.
    - **RSM-CCD SPSRDEMMS** pada faktor $\tau_F \in [0{,}1; 0{,}9]$ dan $\tau_{CR} \in [0{,}05; 0{,}5]$, dibandingkan dengan setelan literatur ($\tau_F = 0{,}65$, $\tau_{CR} = 0{,}14$) pada seed 11–20.
      - Responsnya adalah kecepatan konvergensi, yaitu $\log_{10}$ jumlah evaluasi sampai $f \le 10^{-8}$, karena kualitas akhir SPSRDEMMS sudah jenuh ($f \approx 0$) di semua titik desain.
    - **Heatmap sensitivitas pelengkap** untuk 3 algoritma × 4 fungsi (termasuk Sphere & Ackley), dengan ANOVA per fungsi dan peringkat setelan terpilih di antara 9 konfigurasi. Setelan terpilih tidak diubah.
+   - **Grid search 4 fungsi**: memilih satu setelan per algoritma yang paling seimbang di Sphere, Rosenbrock, Rastrigin, dan Ackley ($f \le 10^{-8}$ dianggap optimum), dengan uji Friedman. Kalau hasilnya berbeda dari setelan saat ini, keduanya diuji konfirmasi pada seed 11–20.
    - **Titik solusi akhir tiap algoritma pada kontur** (run ulang $n = 2$, 20.000 evaluasi, 10 seed).
    - **Laporan per iterasi**: statistik lintas seed dan uji Wilcoxon + p-value pada setiap iterasi (1 iterasi = 1 generasi DE = 50 evaluasi).
 5. **Tahap 5 — Kasus persediaan $(Q, r)$**
@@ -47,8 +49,9 @@ Repositori untuk mata kuliah **TI 4006 Algoritma Optimisasi dan Metaheuristik**.
    - Gap terhadap nilai acuan 162.976,72 dan pembanding Hadley-Whitin.
    - Laporan per iterasi.
    - **Uji setelan RSM-CCD ketiga algoritma pada kasus persediaan** (protokol sama, seed 1–10), dengan uji Wilcoxon RSM vs inisial.
+   - **Grid search pada kasus persediaan**: 3 algoritma × 9 konfigurasi × seed 1–5, dengan uji Friedman dan Wilcoxon. Setelan terbaik persediaan dikonfirmasi melawan setelan saat ini pada seed 11–20, lengkap dengan waktu komputasi.
    - **Rekap waktu komputasi**: grid search vs RSM-CCD, uji konfirmasi, dan persediaan (total, rata-rata, SD, min, maks per run, serta waktu dinding).
-6. **Tahap 6 — Ekspor**: CSV, Excel, ringkasan Markdown, dan gambar.
+6. **Tahap 6 — Ekspor**: CSV, Excel (hasil utama dan workbook per iterasi), ringkasan Markdown, dan gambar.
 7. **Tahap 7 — Verifikasi otomatis** kedelapan butir *Daftar Periksa Tugas 2*. Sel ini gagal dengan `AssertionError` bila ada butir yang tidak terpenuhi.
 
 ## Menjalankan Ulang
