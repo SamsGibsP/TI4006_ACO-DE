@@ -57,7 +57,7 @@
   \leavevmode%
   \hbox{%
     \begin{beamercolorbox}[wd=.75\paperwidth,ht=2.4ex,dp=1.1ex,leftskip=0.6cm]{author in head/foot}%
-      \scriptsize\color{itbmute}TI 4006 -- Tugas 2 (\NomorKelompok): Perbandingan DE, PSO, dan jDE
+      \scriptsize\color{itbmute}TI 4006 -- Tugas 2 (\NomorKelompok): Perbandingan DE, PSO, dan SPSRDEMMS
     \end{beamercolorbox}%
     \begin{beamercolorbox}[wd=.25\paperwidth,ht=2.4ex,dp=1.1ex,right,rightskip=0.6cm]{date in head/foot}%
       \scriptsize\color{itbmute}\textbf{\insertframenumber{} / \inserttotalframenumber}
@@ -78,7 +78,7 @@
   \end{tikzpicture}%
 }
 
-\title{Perbandingan Differential Evolution, Particle Swarm Optimization, dan jDE}
+\title{Perbandingan Differential Evolution, Particle Swarm Optimization, dan SPSRDEMMS}
 \subtitle{Evaluasi pada Empat Fungsi Benchmark dan Kasus Kebijakan Persediaan \texorpdfstring{$(Q, r)$}{(Q, r)} Berkendala}
 \author{\NomorKelompok: \AnggotaSatu{} \& \AnggotaDua}
 \institute{TI 4006 -- Algoritma Optimisasi dan Metaheuristik \\ Teknik Industri, Institut Teknologi Bandung}
@@ -99,7 +99,7 @@
   \vspace{0.55cm}
   \begin{minipage}{0.92\textwidth}
     {\scriptsize\color{white!80}\bfseries TI 4006 -- ALGORITMA OPTIMISASI DAN METAHEURISTIK \quad|\quad TUGAS 2 (KELOMPOK)}\\[0.35cm]
-    {\LARGE\bfseries\color{white} Perbandingan Differential Evolution, Particle Swarm Optimization, dan jDE}\\[0.25cm]
+    {\LARGE\bfseries\color{white} Perbandingan Differential Evolution, Particle Swarm Optimization, dan SPSRDEMMS}\\[0.25cm]
     {\large\color{white!90} Fungsi Benchmark Kontinu ($n \in \{10, 30\}$) dan Kasus Kebijakan Persediaan $(Q, r)$ Berkendala}\\[1.55cm]
     \begin{columns}[T]
       \begin{column}{0.58\textwidth}
@@ -134,8 +134,8 @@
       {\footnotesize
       \begin{enumerate}\setlength\itemsep{4pt}
         \item \textbf{Rancangan \& Verifikasi (Tahap 1)}: DE/rand/1/bin sinkron, PSO \textit{gbest}, batas domain, verifikasi Slide 36 \& 41.
-        \item \textbf{Tuning Parameter (Tahap 2)}: \textit{Grid search} 3$\times$3 pada Rosenbrock \& Rastrigin ($n=10$, 5 seed).
-        \item \textbf{Benchmark \& Modifikasi (Tahap 3--4)}: Uji 4 fungsi ($n \in \{10, 30\}$, 10 seed), Wilcoxon ($\alpha=0{,}05$), dan \textbf{jDE}.
+        \item \textbf{Tuning Parameter (Tahap 2)}: \textit{Grid search} 3$\times$3 + uji Friedman \& Wilcoxon ($p$-value).
+        \item \textbf{Benchmark \& Modifikasi (Tahap 3--4)}: Uji 4 fungsi ($n \in \{10, 30\}$, 10 seed), Wilcoxon ($p$-value, $\alpha=0{,}05$), dan \textbf{SPSRDEMMS} (Zamuda \& Brest, 2015).
         \item \textbf{Kasus Persediaan $(Q, r)$ (Tahap 5)}: Hadley-Whitin, diagnostik kendala \& batas (4 skenario), solusi terbaik 10 barang.
         \item \textbf{Simpulan \& Rekomendasi}.
       \end{enumerate}
@@ -145,9 +145,9 @@
       \begin{block}{Kepatuhan Aturan Ketat Tugas 2}
         \footnotesize
         \begin{itemize}\setlength\itemsep{3pt}
-          \item \textbf{Tanpa library DE/PSO siap pakai}: seluruh inti DE, PSO, dan jDE ditulis mandiri dengan \texttt{numpy}; \texttt{scipy} hanya untuk \texttt{ranksums}, \texttt{ndtr}, dan \texttt{norm.ppf}.
+          \item \textbf{Tanpa library DE/PSO siap pakai}: seluruh inti DE, PSO, dan SPSRDEMMS ditulis mandiri dengan \texttt{numpy}; \texttt{scipy} hanya untuk \texttt{ranksums}, \texttt{friedmanchisquare}, \texttt{ndtr}, dan \texttt{norm.ppf}.
           \item \textbf{Reproducibility 100\%}: seluruh pembangkit acak memakai \texttt{np.random.default\_rng(seed)} dengan seed tetap.
-          \item \textbf{Selaras Kode--Pseudocode}: DE dan jDE menggunakan pembaruan generasi \textbf{sinkron} $t \to t+1$ (Talbi Alg. 3.8).
+          \item \textbf{Selaras Kode--Pseudocode}: DE dan SPSRDEMMS menggunakan pembaruan generasi \textbf{sinkron} $t \to t+1$ (Talbi Alg. 3.8; Zamuda \& Brest Alg. 1).
           \item \textbf{Kelayakan Mutlak}: setiap solusi persediaan lolos uji \texttt{np.all(inv\_kendala(x\_best) <= 1e-9)}.
         \end{itemize}
       \end{block}
@@ -221,7 +221,7 @@
       \midrule
       4 Benchmark & Optimum $f(\mathbf{x}^*) = 0$, $n \in \{10, 30\}$ & $< 10^{-12}$ (Ackley $4{,}44\times 10^{-16}$) & \pill{itbgreen}{PASS} \\
       Indeks DE & $r_1 \ne r_2 \ne r_3 \ne i$ (200 generasi) & 100\% unik (Fisher-Yates vektor) & \pill{itbgreen}{PASS} \\
-      Reproducibility & 2 run seed sama (DE, PSO, jDE) & Identik \textit{bit-for-bit} (\texttt{array\_equal}) & \pill{itbgreen}{PASS} \\
+      Reproducibility & 2 run seed sama (DE, PSO, SPSRDEMMS) & Identik \textit{bit-for-bit} (\texttt{array\_equal}) & \pill{itbgreen}{PASS} \\
       \bottomrule
     \end{tabular}
   \end{table}
@@ -254,7 +254,7 @@
       \vspace{0.08cm}
       {\footnotesize
       \begin{itemize}\setlength\itemsep{2pt}
-        \item \textbf{\AnggotaSatu}: Implementasi DE/jDE, tuning, benchmark, dan analisis statistik Wilcoxon.
+        \item \textbf{\AnggotaSatu}: Implementasi DE/SPSRDEMMS, tuning, uji statistik Friedman/Wilcoxon, dan benchmark.
         \item \textbf{\AnggotaDua}: Implementasi PSO, model persediaan $(Q,r)$, diagnostik kendala, visualisasi, dan penyusunan laporan/slide.
       \end{itemize}
       }
@@ -263,7 +263,7 @@
       \begin{block}{Spesifikasi Komputasi (Otomatis)}
         \footnotesize
         \begin{itemize}\setlength\itemsep{3pt}
-          \item \textbf{OS}: Windows 11 (\texttt{10.0.26200})
+          \item \textbf{OS}: Windows 11 (\texttt{10.0.26300})
           \item \textbf{Prosesor}: Intel64 Family 6 Model 154 (20 logical cores)
           \item \textbf{Python}: \texttt{3.13.5}
           \item \textbf{NumPy}: \texttt{2.5.2}
@@ -279,31 +279,37 @@
 % ==============================================================================
 % SLIDE 6: TAHAP 2 — TUNING PARAMETER
 % ==============================================================================
-\begin{frame}{Tahap 2: Tuning Parameter (\textit{Grid Search}, $n = 10$, 5 Seed)}
-  \framesubtitle{Keseimbangan fungsi \textit{non-separable} (Rosenbrock) dan \textit{multimodal} (Rastrigin)}
+\begin{frame}{Tahap 2: Tuning Parameter \& Uji Statistik \textit{Grid Search} ($n = 10$, 5 Seed)}
+  \framesubtitle{Keseimbangan \textit{non-separable} (Rosenbrock) \& \textit{multimodal} (Rastrigin); Friedman \& Wilcoxon ($\alpha = 0{,}05$)}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.51\textwidth}
+    \begin{column}{0.48\textwidth}
       \centering
-      \includegraphics[width=\textwidth,height=0.58\textheight,keepaspectratio]{outputs/figures/tuning_heatmap.png}
+      \includegraphics[width=\textwidth,height=0.56\textheight,keepaspectratio]{outputs/figures/tuning_heatmap.png}
     \end{column}
-    \begin{column}{0.47\textwidth}
-      {\small\bfseries\color{itbnavy}Setelan Terpilih (Rank Gabungan Terbaik)}\\[-0.15cm]
-      \begin{block}{DE: $NP=50,\; F=0{,}6,\; CR=0{,}5$}
-        \scriptsize
-        \begin{itemize}\setlength\itemsep{1pt}
-          \item \textbf{Rank gabungan = 2,00} (terbaik dari 9 kombinasi).
-          \item Rosenbrock: rata $0{,}0772$ (med $0{,}0090$); Rastrigin: $0{,}0000$.
-          \item \textit{Trade-off}: $CR=0{,}9$ kuat di Rosenbrock ($3{,}96\times 10^{-27}$) namun gagal di Rastrigin ($5{,}64$); $CR=0{,}5$ seimbang.
+    \begin{column}{0.50\textwidth}
+      \begin{block}{Setelan Terpilih \& Wilcoxon $p$-value vs Grid Lain}
+        \tiny
+        \begin{itemize}\setlength\itemsep{1.2pt}
+          \item \textbf{DE ($NP=50,\; F=0{,}6,\; CR=0{,}5$, rank $=2{,}00$)}: Ros $= 0{,}0772$ (med $0{,}0090$), Ras $= 0{,}0000$. Unggul sig. di Ros vs $(0{,}6,0{,}2)$ ($p=0{,}0472$), $(0{,}8,0{,}2)$ ($p=0{,}0090$), $(0{,}4,0{,}5)$ ($p=0{,}0090$); $CR=0{,}9$ unggul di Ros ($p=0{,}0090$) namun kalah telak di Ras ($5{,}64$, $p=0{,}0090$).
+          \item \textbf{PSO ($\text{uk}=30,\; w=0{,}7298,\; c_1=c_2=1{,}49618$, rank $=2{,}00$)}: Ros $= 0{,}8011$ (med $0{,}0042$), Ras $= 7{,}1637$. Unggul sig. di Ros vs $(0{,}7298,2)$ ($p=0{,}0090$), $(0{,}7298,1)$ ($p=0{,}0163$), $(0{,}9,1{,}496)$ ($p=0{,}0090$); $(0{,}7298,2)$ unggul di Ras ($p=0{,}0090$).
         \end{itemize}
       \end{block}
-      \begin{block}{PSO: $\text{ukuran}=30,\; w=0{,}7298,\; c_1=c_2=1{,}49618$}
-        \scriptsize
-        \begin{itemize}\setlength\itemsep{1pt}
-          \item \textbf{Rank gabungan = 2,00} (setara faktor konstriksi Clerc).
-          \item Rosenbrock: rata $0{,}8011$ (med $0{,}0042$); Rastrigin: $7{,}1637$.
-          \item Lebih stabil daripada $w=0{,}9, c=1{,}0$ di lembah melengkung.
-        \end{itemize}
-      \end{block}
+      \vspace{0.04cm}
+      \textbf{\scriptsize\color{itbnavy}Uji Friedman Omnibus (9 Konfigurasi, $\alpha = 0{,}05$)}
+      \vspace{0.02cm}
+      {\tiny
+      \setlength{\tabcolsep}{3pt}
+      \begin{tabular}{@{}llrrl@{}}
+        \toprule
+        \textbf{Alg} & \textbf{Cakupan Uji} & \textbf{$\chi^2_F$} & \textbf{$p$-value} & \textbf{Simpulan} \\
+        \midrule
+        DE  & Rosenbrock / Rastrigin (5 seed) & $37{,}71$ / $36{,}11$ & $8{,}53\times 10^{-6}$ / $1{,}67\times 10^{-5}$ & \pill{itbgreen}{Sig.} \\
+        DE  & Gabungan Ros+Ras (10 blok) & $17{,}00$ & $0{,}0301$ & \pill{itbgreen}{Sig.} \\
+        PSO & Rosenbrock / Rastrigin (5 seed) & $36{,}64$ / $28{,}17$ & $1{,}34\times 10^{-5}$ / $4{,}44\times 10^{-4}$ & \pill{itbgreen}{Sig.} \\
+        PSO & Gabungan Ros+Ras (10 blok) & $54{,}95$ & $4{,}52\times 10^{-9}$ & \pill{itbgreen}{Sig.} \\
+        \bottomrule
+      \end{tabular}
+      }
     \end{column}
   \end{columns}
 \end{frame}
@@ -321,15 +327,15 @@
       \toprule
       \textbf{Fungsi} & \textbf{$n$} & \textbf{Rata DE} & \textbf{Median DE} & \textbf{Rata PSO} & \textbf{Median PSO} & \textbf{Waktu (s)} & \textbf{$p$-value} & \textbf{Tanda} \\
       \midrule
-      Sphere     & 10 & $4{,}16\times 10^{-70}$ & $3{,}40\times 10^{-70}$ & $\mathbf{4{,}46\times 10^{-158}}$ & $2{,}98\times 10^{-159}$ & 0,14 / 0,10 & $1{,}57\times 10^{-4}$ & \pill{itbaccent}{$-$} \\
-      Rosenbrock & 10 & $0{,}0714$ & $0{,}0076$ & $0{,}8065$ & $0{,}0049$ & 0,15 / 0,13 & $0{,}4963$ & \pill{itbmute}{$\approx$} \\
-      Rastrigin  & 10 & $\mathbf{0{,}0000}$ & $0{,}0000$ & $7{,}0642$ & $4{,}9748$ & 0,15 / 0,10 & $1{,}57\times 10^{-4}$ & \pill{itbnavy}{$+$} \\
-      Ackley     & 10 & $3{,}64\times 10^{-15}$ & $4{,}00\times 10^{-15}$ & $4{,}00\times 10^{-15}$ & $4{,}00\times 10^{-15}$ & 0,15 / 0,13 & $0{,}7055$ & \pill{itbmute}{$\approx$} \\
+      Sphere     & 10 & $4{,}16\times 10^{-70}$ & $3{,}40\times 10^{-70}$ & $\mathbf{4{,}46\times 10^{-158}}$ & $2{,}98\times 10^{-159}$ & 0,31 / 0,20 & $1{,}57\times 10^{-4}$ & \pill{itbaccent}{$-$} \\
+      Rosenbrock & 10 & $0{,}0714$ & $0{,}0076$ & $0{,}8065$ & $0{,}0049$ & 0,29 / 0,26 & $0{,}4963$ & \pill{itbmute}{$\approx$} \\
+      Rastrigin  & 10 & $\mathbf{0{,}0000}$ & $0{,}0000$ & $7{,}0642$ & $4{,}9748$ & 0,38 / 0,24 & $1{,}57\times 10^{-4}$ & \pill{itbnavy}{$+$} \\
+      Ackley     & 10 & $3{,}64\times 10^{-15}$ & $4{,}00\times 10^{-15}$ & $4{,}00\times 10^{-15}$ & $4{,}00\times 10^{-15}$ & 0,36 / 0,33 & $0{,}7055$ & \pill{itbmute}{$\approx$} \\
       \midrule
-      Sphere     & 30 & $3{,}96\times 10^{-48}$ & $3{,}72\times 10^{-48}$ & $\mathbf{1{,}87\times 10^{-151}}$ & $6{,}35\times 10^{-163}$ & 0,41 / 0,34 & $1{,}57\times 10^{-4}$ & \pill{itbaccent}{$-$} \\
-      Rosenbrock & 30 & $9{,}4664$ & $9{,}4783$ & $310{,}1243$ & $\mathbf{0{,}1971}$ & 0,48 / 0,43 & $0{,}0233$ & \pill{itbaccent}{$-$} \\
-      Rastrigin  & 30 & $106{,}6262$ & $107{,}8653$ & $\mathbf{77{,}0096}$ & $77{,}1091$ & 0,54 / 0,42 & $0{,}0041$ & \pill{itbaccent}{$-$} \\
-      Ackley     & 30 & $\mathbf{5{,}42\times 10^{-15}}$ & $4{,}00\times 10^{-15}$ & $1{,}6552$ & $1{,}5740$ & 0,52 / 0,47 & $1{,}57\times 10^{-4}$ & \pill{itbnavy}{$+$} \\
+      Sphere     & 30 & $3{,}96\times 10^{-48}$ & $3{,}72\times 10^{-48}$ & $\mathbf{1{,}87\times 10^{-151}}$ & $6{,}35\times 10^{-163}$ & 0,97 / 0,61 & $1{,}57\times 10^{-4}$ & \pill{itbaccent}{$-$} \\
+      Rosenbrock & 30 & $9{,}4664$ & $9{,}4783$ & $310{,}1243$ & $\mathbf{0{,}1971}$ & 1,06 / 0,75 & $0{,}0233$ & \pill{itbaccent}{$-$} \\
+      Rastrigin  & 30 & $106{,}6262$ & $107{,}8653$ & $\mathbf{77{,}0096}$ & $77{,}1091$ & 1,00 / 0,70 & $0{,}0041$ & \pill{itbaccent}{$-$} \\
+      Ackley     & 30 & $\mathbf{5{,}42\times 10^{-15}}$ & $4{,}00\times 10^{-15}$ & $1{,}6552$ & $1{,}5740$ & 0,85 / 0,92 & $1{,}57\times 10^{-4}$ & \pill{itbnavy}{$+$} \\
       \bottomrule
     \end{tabular}
   \end{table}
@@ -343,77 +349,70 @@
 \end{frame}
 
 % ==============================================================================
-% SLIDE 8: TAHAP 4 — MODIFIKASI jDE
+% SLIDE 8: TAHAP 4 — MODIFIKASI SPSRDEMMS (ZAMUDA & BREST, 2015)
 % ==============================================================================
-\begin{frame}{Tahap 4: Modifikasi Algoritma -- jDE (\textit{Self-Adaptive DE})}
-  \framesubtitle{Mengatasi konflik parameter $(F, CR)$ tetap melalui adaptasi per individu (Brest et al., 2006)}
+\begin{frame}{Tahap 4: Modifikasi Algoritma -- SPSRDEMMS (Zamuda \& Brest, 2015)}
+  \framesubtitle{Frekuensi randomisasi asimetris $(\tau_F, \tau_{CR})$, reduksi populasi terjadwal, \& mutasi ganda terstruktur}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.48\textwidth}
-      \textbf{\color{itbnavy}Alasan Teoretis Pemilihan jDE}
+      \textbf{\color{itbnavy}Desain \& Teori (Zamuda \& Brest, 2015)}
       \vspace{0.04cm}
       \scriptsize
-      \begin{itemize}\setlength\itemsep{2.5pt}
-        \item DE dasar menghadapi \textit{trade-off}: fungsi \textit{separable multimodal} (Rastrigin) butuh $CR$ kecil agar koordinat baik tidak rusak; fungsi \textit{non-separable} (Rosenbrock) butuh $CR$ besar agar variabel bergerak serempak.
-        \item \textbf{jDE} menyematkan $(F_i, CR_i)$ pada tiap individu (awal $F_i = 0{,}5,\; CR_i = 0{,}9$):\\[-6pt]
-          \[\begin{aligned}
-            F_i^{\text{trial}} &= \begin{cases} F_l + r_1 F_u, & r_2 < \tau_1 \\ F_i, & \text{lainnya} \end{cases}\\[-2pt]
-            CR_i^{\text{trial}} &= \begin{cases} r_3, & r_4 < \tau_2 \\ CR_i, & \text{lainnya} \end{cases}
-          \end{aligned}\]
-        \item Konstanta standar: $F_l=0{,}1,\; F_u=0{,}9,\; \tau_1=\tau_2=0{,}1$.
-        \item \textbf{Tanpa biaya evaluasi tambahan}: $(F_i^{\text{trial}}, CR_i^{\text{trial}})$ dipertahankan hanya jika $\mathbf{u}_i$ menang seleksi.
+      \begin{itemize}\setlength\itemsep{2pt}
+        \item \textbf{Frekuensi randomisasi terpisah}: $F_{i,0}\sim U(0{,}1,1)$, $CR_{i,0}\sim U(0,1)$ lalu $\tau_F=0{,}65$ jauh lebih besar daripada $\tau_{CR}=0{,}14$ (Tabel 5) agar $CR$ sukses sempat merambat lintas generasi.
+        \item \textbf{Reduksi populasi terjadwal} ($p_{\max}=4$): $NP = 100 \to 50 \to 25 \to 12$ via kompetisi berpasangan $(i, i+NP/2)$.
+        \item \textbf{Subpopulasi terstruktur}: \texttt{mainpop} ($NP-6$, \texttt{rand/1} atau $75\%$ \texttt{rand/1} saat $NP<100$) dan \texttt{bestpop} ($NP_{\text{best}}=6$, \texttt{best/1}).
+        \item \textbf{Migrasi terjaga jarak}: terbaik \texttt{mainpop} masuk ke \texttt{bestpop} jika $|d-1|>d_\epsilon=0{,}5$.
       \end{itemize}
     \end{column}
     \begin{column}{0.49\textwidth}
-      \begin{block}{Pseudocode jDE (Sinkron, Selaras Kode)}
+      \begin{block}{Pseudocode SPSRDEMMS (Sinkron, Selaras Kode)}
         \tiny\ttfamily
-        Inisialisasi pop, $F_{\text{vec}} \gets 0{,}5$, $CR_{\text{vec}} \gets 0{,}9$; ev $\gets$ NP\\
+        Inisialisasi pop ($NP=100$), $F\sim U(0{,}1,1)$, $CR\sim U(0,1)$, $xxchg$; ev $\gets$ NP\\
         \textbf{while} ev + NP $\le$ anggaran:\\
-        \quad $F_{\text{tr}} \gets \text{where}(\text{rand}<\tau_1,\; F_l+\text{rand}\cdot F_u,\; F_{\text{vec}})$\\
-        \quad $CR_{\text{tr}} \gets \text{where}(\text{rand}<\tau_2,\; \text{rand},\; CR_{\text{vec}})$\\
-        \quad pilih $r_1 \ne r_2 \ne r_3 \ne i$ seragam untuk semua $i$\\
-        \quad $V \gets \text{pop}[r_1] + F_{\text{tr}} \odot (\text{pop}[r_2] - \text{pop}[r_3])$\\
-        \quad crossover binomial pakai $CR_{\text{tr}}$ dan $j_{\text{rand}}$\\
-        \quad $U \gets \text{batas}(U, l, u)$; evaluasi $f(U)$; ev $\gets$ ev + NP\\
-        \quad \textbf{for} setiap $i$ menang seleksi (standar / Deb):\\
-        \quad\quad $\text{pop}[i] \gets U[i]$; $\text{fit}[i] \gets f(U[i])$\\
-        \quad\quad $F_{\text{vec}}[i] \gets F_{\text{tr}}[i]$; $CR_{\text{vec}}[i] \gets CR_{\text{tr}}[i]$\\
-        \quad catat $i_{\text{best}}$
+        \quad $F_{\text{tr}} \gets \text{where}(\text{rand}<\tau_F,\; 0{,}1+0{,}9\,\text{rand},\; F)$; $CR_{\text{tr}}$ ($\tau_{CR}=0{,}14$)\\
+        \quad \texttt{mainpop}: \texttt{rand/1} (jika $NP\ge 100$ atau $\text{rand}<0{,}75$) else \texttt{best/1}\\
+        \quad \texttt{bestpop} ($NP_{\text{best}}=6$): \texttt{best/1} di sekitar $x_{\text{best\_bp}}$\\
+        \quad crossover binomial, batas, evaluasi $U$; ev $\gets$ ev + NP\\
+        \quad seleksi (standar/Deb): pemenang wariskan $x, f, F_{\text{tr}}, CR_{\text{tr}}$\\
+        \quad \textbf{if} $\text{best}_{\text{main}}$ unggul $\land$ $|d-1|>0{,}5$: migrasi $\to \text{worst}_{\text{bp}}$\\
+        \quad \textbf{if} ev $\ge (\text{fase}/4)\cdot\text{anggaran}$: reduksi $NP \gets NP//2$
       \end{block}
     \end{column}
   \end{columns}
 \end{frame}
 
 % ==============================================================================
-% SLIDE 9: EVALUASI MODIFIKASI jDE
+% SLIDE 9: EVALUASI MODIFIKASI SPSRDEMMS
 % ==============================================================================
-\begin{frame}{Evaluasi jDE vs DE Dasar \& PSO (Wilcoxon $\alpha = 0{,}05$)}
-  \framesubtitle{jDE unggul signifikan pada 5/8 skenario atas DE dasar tanpa pernah kalah di satu pun skenario}
+\begin{frame}{Evaluasi SPSRDEMMS vs DE Dasar \& PSO (Wilcoxon $\alpha = 0{,}05$)}
+  \framesubtitle{Unggul signifikan atas DE pada 5/8 skenario \& PSO pada 5/8 skenario tanpa pernah kalah dari DE}
   \begin{table}[h]
     \centering
     \scriptsize
-    \setlength{\tabcolsep}{3.5pt}
+    \setlength{\tabcolsep}{2.8pt}
     \begin{tabular}{@{}lcrrrrcc@{}}
       \toprule
-      \textbf{Fungsi} & \textbf{$n$} & \textbf{Rata DE} & \textbf{Rata PSO} & \textbf{Rata jDE} & \textbf{SD jDE} & \textbf{jDE vs DE ($p$)} & \textbf{jDE vs PSO ($p$)} \\
+      \textbf{Fungsi} & \textbf{$n$} & \textbf{Rata DE} & \textbf{Rata PSO} & \textbf{Rata SPSRDEMMS} & \textbf{SD Mod} & \textbf{Mod vs DE ($p$)} & \textbf{Mod vs PSO ($p$)} \\
       \midrule
-      Sphere     & 10 & $4{,}16\times 10^{-70}$ & $\mathbf{4{,}46\times 10^{-158}}$ & $5{,}24\times 10^{-95}$ & $9{,}33\times 10^{-95}$ & \pill{itbgreen}{$+$} ($1{,}57\times 10^{-4}$) & \pill{itbaccent}{$-$} ($1{,}57\times 10^{-4}$) \\
-      Rosenbrock & 10 & $0{,}0714$ & $0{,}8065$ & $\mathbf{1{,}92\times 10^{-16}}$ & $4{,}92\times 10^{-16}$ & \pill{itbgreen}{$+$} ($1{,}57\times 10^{-4}$) & \pill{itbgreen}{$+$} ($1{,}57\times 10^{-4}$) \\
+      Sphere     & 10 & $4{,}16\times 10^{-70}$ & $\mathbf{4{,}46\times 10^{-158}}$ & $1{,}30\times 10^{-72}$ & $3{,}01\times 10^{-72}$ & \pill{itbgreen}{$+$} ($1{,}57\times 10^{-4}$) & \pill{itbaccent}{$-$} ($1{,}57\times 10^{-4}$) \\
+      Rosenbrock & 10 & $0{,}0714$ & $0{,}8065$ & $\mathbf{1{,}18\times 10^{-18}}$ & $3{,}54\times 10^{-18}$ & \pill{itbgreen}{$+$} ($1{,}57\times 10^{-4}$) & \pill{itbgreen}{$+$} ($1{,}57\times 10^{-4}$) \\
       Rastrigin  & 10 & $\mathbf{0{,}0000}$ & $7{,}0642$ & $\mathbf{0{,}0000}$ & $0{,}0000$ & \pill{itbmute}{$\approx$} ($1{,}0000$) & \pill{itbgreen}{$+$} ($1{,}57\times 10^{-4}$) \\
-      Ackley     & 10 & $3{,}64\times 10^{-15}$ & $4{,}00\times 10^{-15}$ & $\mathbf{3{,}29\times 10^{-15}}$ & $1{,}50\times 10^{-15}$ & \pill{itbmute}{$\approx$} ($0{,}7055$) & \pill{itbmute}{$\approx$} ($0{,}4497$) \\
+      Ackley     & 10 & $\mathbf{3{,}64\times 10^{-15}}$ & $4{,}00\times 10^{-15}$ & $4{,}00\times 10^{-15}$ & $0{,}0000$ & \pill{itbmute}{$\approx$} ($0{,}7055$) & \pill{itbmute}{$\approx$} ($1{,}0000$) \\
       \midrule
-      Sphere     & 30 & $3{,}96\times 10^{-48}$ & $\mathbf{1{,}87\times 10^{-151}}$ & $1{,}00\times 10^{-126}$ & $2{,}68\times 10^{-126}$ & \pill{itbgreen}{$+$} ($1{,}57\times 10^{-4}$) & \pill{itbaccent}{$-$} ($1{,}57\times 10^{-4}$) \\
-      Rosenbrock & 30 & $9{,}4664$ & $310{,}1243$ & $\mathbf{0{,}0017}$ & $0{,}0051$ & \pill{itbgreen}{$+$} ($1{,}57\times 10^{-4}$) & \pill{itbgreen}{$+$} ($0{,}0015$) \\
+      Sphere     & 30 & $3{,}96\times 10^{-48}$ & $\mathbf{1{,}87\times 10^{-151}}$ & $5{,}42\times 10^{-73}$ & $1{,}21\times 10^{-72}$ & \pill{itbgreen}{$+$} ($1{,}57\times 10^{-4}$) & \pill{itbaccent}{$-$} ($1{,}57\times 10^{-4}$) \\
+      Rosenbrock & 30 & $9{,}4664$ & $310{,}1243$ & $\mathbf{2{,}17\times 10^{-4}}$ & $5{,}12\times 10^{-4}$ & \pill{itbgreen}{$+$} ($1{,}57\times 10^{-4}$) & \pill{itbgreen}{$+$} ($0{,}0012$) \\
       Rastrigin  & 30 & $106{,}6262$ & $77{,}0096$ & $\mathbf{0{,}0000}$ & $0{,}0000$ & \pill{itbgreen}{$+$} ($1{,}57\times 10^{-4}$) & \pill{itbgreen}{$+$} ($1{,}57\times 10^{-4}$) \\
-      Ackley     & 30 & $5{,}42\times 10^{-15}$ & $1{,}6552$ & $\mathbf{4{,}00\times 10^{-15}}$ & $0{,}0000$ & \pill{itbmute}{$\approx$} ($0{,}1306$) & \pill{itbgreen}{$+$} ($1{,}57\times 10^{-4}$) \\
+      Ackley     & 30 & $5{,}42\times 10^{-15}$ & $1{,}6552$ & $\mathbf{4{,}71\times 10^{-15}}$ & $1{,}50\times 10^{-15}$ & \pill{itbmute}{$\approx$} ($0{,}4497$) & \pill{itbgreen}{$+$} ($1{,}57\times 10^{-4}$) \\
       \bottomrule
     \end{tabular}
   \end{table}
   \vspace{0.08cm}
   \footnotesize
   \begin{itemize}\setlength\itemsep{2pt}
-    \item \textbf{Terobosan Rastrigin $n=30$}: jDE menemukan optimum eksak $\mathbf{0{,}0000}$ pada \textbf{10/10 seed} (DE $= 106{,}63$, PSO $= 77{,}01$).
-    \item \textbf{Rosenbrock $n=30$}: rata-rata turun drastis dari $9{,}47$ (DE) dan $310{,}12$ (PSO) menjadi $\mathbf{0{,}0017}$ (median $2{,}17\times 10^{-5}$).
-    \item \textbf{Efisiensi waktu}: waktu rata-rata jDE hanya $0{,}15$--$0{,}18$ s/run ($n=10$) dan $0{,}51$--$0{,}59$ s/run ($n=30$).
+    \item \textbf{Terobosan Rastrigin $n=30$}: SPSRDEMMS menemukan optimum eksak $\mathbf{0{,}0000}$ pada \textbf{10/10 seed} (DE $= 106{,}63$, PSO $= 77{,}01$).
+    \item \textbf{Rosenbrock $n=10$ \& $n=30$}: rata-rata turun ke $\mathbf{1{,}18\times 10^{-18}}$ ($n=10$) dan $\mathbf{2{,}17\times 10^{-4}}$ ($n=30$, median $3{,}58\times 10^{-5}$).
+    \item \textbf{Komputasi}: waktu rata-rata $0{,}68$--$0{,}79$ s/run ($n=10$) dan $2{,}32$--$3{,}13$ s/run ($n=30$).
   \end{itemize}
 \end{frame}
 
@@ -430,13 +429,13 @@
     \begin{column}{0.34\textwidth}
       \textbf{\color{itbnavy}Seed Run Median ($n=10$)}
       \vspace{0.04cm}
-      {\scriptsize
+      {\tiny
       \begin{tabular}{@{}lccc@{}}
         \toprule
-        \textbf{Fungsi} & \textbf{DE} & \textbf{PSO} & \textbf{jDE} \\
+        \textbf{Fungsi} & \textbf{DE} & \textbf{PSO} & \textbf{SPSRDEMMS} \\
         \midrule
-        Sphere     & 9 & 6 & 5 \\
-        Rosenbrock & 5 & 3 & 2 \\
+        Sphere     & 9 & 6 & 4 \\
+        Rosenbrock & 5 & 3 & 9 \\
         Rastrigin  & 6 & 8 & 6 \\
         Ackley     & 5 & 6 & 6 \\
         \bottomrule
@@ -447,9 +446,9 @@
       \vspace{0.04cm}
       \scriptsize
       \begin{itemize}\setlength\itemsep{2pt}
-        \item \textbf{Sphere}: PSO paling curam menembus batas presisi $10^{-16}$, diikuti jDE lalu DE.
-        \item \textbf{Rosenbrock}: jDE terus menuruni lembah melengkung hingga $10^{-16}$, sementara DE dan PSO melandai.
-        \item \textbf{Rastrigin}: DE dan jDE mencapai optimum global sebelum 60.000 eval; PSO stagnan di optimum lokal.
+        \item \textbf{Sphere}: PSO paling curam menembus $10^{-16}$, diikuti SPSRDEMMS dan DE.
+        \item \textbf{Rosenbrock}: SPSRDEMMS melesat menuruni lembah hingga $10^{-16}$ setelah reduksi $NP$.
+        \item \textbf{Rastrigin}: DE dan SPSRDEMMS mencapai optimum global; PSO stagnan lokal.
       \end{itemize}
     \end{column}
   \end{columns}
@@ -468,15 +467,15 @@
     \begin{column}{0.34\textwidth}
       \textbf{\color{itbnavy}Seed Run Median ($n=30$)}
       \vspace{0.08cm}
-      {\scriptsize
+      {\tiny
       \begin{tabular}{@{}lccc@{}}
         \toprule
-        \textbf{Fungsi} & \textbf{DE} & \textbf{PSO} & \textbf{jDE} \\
+        \textbf{Fungsi} & \textbf{DE} & \textbf{PSO} & \textbf{SPSRDEMMS} \\
         \midrule
-        Sphere     & 7 & 7 & 5 \\
+        Sphere     & 7 & 7 & 7 \\
         Rosenbrock & 10 & 2 & 8 \\
         Rastrigin  & 3 & 9 & 6 \\
-        Ackley     & 7 & 9 & 6 \\
+        Ackley     & 7 & 9 & 8 \\
         \bottomrule
       \end{tabular}
       }
@@ -485,8 +484,8 @@
       \vspace{0.06cm}
       \footnotesize
       \begin{itemize}\setlength\itemsep{3pt}
-        \item Pada $n=30$, perbedaan adaptasi jDE makin menonjol: pada \textbf{Rastrigin}, kurva jDE turun tajam menuju $0$ sekitar 220.000 eval saat DE dan PSO mendatar.
-        \item Pada \textbf{Ackley}, DE dan jDE sama-sama stabil, sedangkan PSO terjebak di dataran lokal ($\sim 1{,}57$).
+        \item Pada $n=30$, efek \textit{population reduction} dan $\tau_{CR}=0{,}14$ SPSRDEMMS sangat menonjol: pada \textbf{Rastrigin}, kurva turun tajam menuju $0$ saat DE ($107{,}9$) dan PSO ($77{,}1$) mendatar.
+        \item Pada \textbf{Rosenbrock}, transisi ke \texttt{best/1} membawa galat turun hingga $\sim 10^{-5}$.
       \end{itemize}
     \end{column}
   \end{columns}
@@ -565,22 +564,22 @@
         \midrule
         Linier ($10^7$)+Proy & DE  & 100\% & 163.247,33 & 0,17 \\
         Linier ($10^7$)+Proy & PSO & 100\% & 370.529,88 & 127,35 \\
-        Linier ($10^7$)+Proy & jDE & 100\% & 163.033,86 & 0,04 \\
+        Linier ($10^7$)+Proy & SPSRDEMMS & 100\% & 163.028,74 & 0,03 \\
         \midrule
         Kuadrat ($10^{10}$)+Proy & DE  & 80\% & 163.205,32 & 0,14 \\
         Kuadrat ($10^{10}$)+Proy & PSO & 40\% & 780.614,00 & 378,97 \\
-        Kuadrat ($10^{10}$)+Proy & jDE & 60\% & 163.038,55 & 0,04 \\
+        Kuadrat ($10^{10}$)+Proy & SPSRDEMMS & 70\% & 163.048,71 & 0,04 \\
         \midrule
         Deb + Proyeksi & DE  & 100\% & 163.240,71 & 0,16 \\
         Deb + Proyeksi & PSO & 100\% & 792.191,67 & 386,08 \\
-        Deb + Proyeksi & jDE & 100\% & 163.043,65 & 0,04 \\
+        Deb + Proyeksi & SPSRDEMMS & 100\% & 163.063,48 & 0,05 \\
         \midrule
         \rowcolor{itbsoft}
         \textbf{Deb + Pantul} & \textbf{DE}  & \textbf{100\%} & \textbf{163.220,38} & \textbf{0,15} \\
         \rowcolor{itbsoft}
         \textbf{Deb + Pantul} & \textbf{PSO} & \textbf{100\%} & \textbf{163.019,63} & \textbf{0,03} \\
         \rowcolor{itbsoft}
-        \textbf{Deb + Pantul} & \textbf{jDE} & \textbf{100\%} & \textbf{163.035,60} & \textbf{0,04} \\
+        \textbf{Deb + Pantul} & \textbf{SPSRDEMMS} & \textbf{100\%} & \textbf{163.040,51} & \textbf{0,04} \\
         \bottomrule
       \end{tabular}
       }
@@ -608,9 +607,9 @@
       \toprule
       \textbf{Alg} & \textbf{Layak} & \textbf{TC Terbaik} & \textbf{Gap Min} & \textbf{TC Rata2} & \textbf{Gap Rata} & \textbf{TC Median} & \textbf{TC Terburuk} & \textbf{SD} & \textbf{$t$ (s)} \\
       \midrule
-      DE  & 100\% & 163.220,38 & 0,1495\% & 163.321,81 & 0,2117\% & 163.326,46 & 163.401,51 & 51,98  & 0,2112 \\
-      PSO & 100\% & \textbf{163.019,63} & \textbf{0,0263\%} & 163.153,38 & 0,1084\% & 163.119,31 & 163.428,85 & 137,67 & 0,2702 \\
-      jDE & 100\% & 163.035,60 & 0,0361\% & \textbf{163.055,89} & \textbf{0,0486\%} & \textbf{163.042,82} & \textbf{163.126,36} & \textbf{27,69} & 0,2184 \\
+      DE        & 100\% & 163.220,38 & 0,1495\% & 163.321,81 & 0,2117\% & 163.326,46 & 163.401,51 & \textbf{51,98} & 0,2906 \\
+      PSO       & 100\% & \textbf{163.019,63} & \textbf{0,0263\%} & 163.153,38 & 0,1084\% & 163.119,31 & 163.428,85 & 137,67 & 0,2959 \\
+      SPSRDEMMS & 100\% & 163.040,51 & 0,0391\% & \textbf{163.113,88} & \textbf{0,0842\%} & \textbf{163.103,98} & \textbf{163.260,75} & 64,73 & 0,6371 \\
       \bottomrule
     \end{tabular}
   \end{table}
@@ -620,14 +619,14 @@
       \textbf{\color{itbnavy}Uji Wilcoxon Rank-Sum ($\alpha = 0{,}05$)}
       \vspace{0.06cm}
       {\scriptsize
-      \setlength{\tabcolsep}{3pt}
+      \setlength{\tabcolsep}{2.5pt}
       \begin{tabular}{@{}lrrrc@{}}
         \toprule
         \textbf{Pasangan} & \textbf{Median A} & \textbf{Median B} & \textbf{$p$-value} & \textbf{Tanda} \\
         \midrule
-        DE vs PSO  & 163.326,46 & 163.119,31 & $0{,}0052$ & \pill{itbaccent}{$-$} \\
-        jDE vs DE  & 163.042,82 & 163.326,46 & $1{,}57\times 10^{-4}$ & \pill{itbgreen}{$+$} \\
-        jDE vs PSO & 163.042,82 & 163.119,31 & $0{,}3258$ & \pill{itbmute}{$\approx$} \\
+        DE vs PSO        & 163.326,46 & 163.119,31 & $5{,}16\times 10^{-3}$ & \pill{itbaccent}{$-$} \\
+        SPSRDEMMS vs DE  & 163.103,98 & 163.326,46 & $2{,}12\times 10^{-4}$ & \pill{itbgreen}{$+$} \\
+        SPSRDEMMS vs PSO & 163.103,98 & 163.119,31 & $1{,}0000$ & \pill{itbmute}{$\approx$} \\
         \bottomrule
       \end{tabular}
       }
@@ -636,8 +635,8 @@
       \begin{block}{Interpretasi Kinerja Persediaan}
         \footnotesize
         \begin{itemize}\setlength\itemsep{3pt}
-          \item \textbf{PSO} mencapai solusi tunggal terbaik ($\text{TC}=163.019{,}63$, gap \textbf{0,0263\%} dari acuan kontinu tanpa pembulatan), tetapi varians antar-seed lebih tinggi ($\text{SD}=137{,}67$).
-          \item \textbf{jDE} paling stabil dan unggul signifikan atas DE ($p=1{,}57\times 10^{-4}$), dengan rata-rata gap hanya \textbf{0,0486\%} dan $\text{SD}=\mathbf{27{,}69}$.
+          \item \textbf{PSO} mencapai solusi tunggal terbaik ($\text{TC}=163.019{,}63$, gap \textbf{0,0263\%}), tetapi sebaran antar-seed lebih lebar ($\text{SD}=137{,}67$).
+          \item \textbf{SPSRDEMMS} mencetak rata-rata terbaik ($\mathbf{163.113{,}88}$, gap \textbf{0,0842\%}) dan unggul signifikan atas DE ($p=2{,}12\times 10^{-4}$).
         \end{itemize}
       \end{block}
     \end{column}
@@ -680,7 +679,7 @@
     \begin{column}{0.49\textwidth}
       \centering
       \includegraphics[width=\textwidth,height=0.64\textheight,keepaspectratio]{outputs/figures/konvergensi_persediaan.png}\\[0.08cm]
-      {\scriptsize\color{itbmute}Seed median: DE = 8, PSO = 8, jDE = 9.}
+      {\scriptsize\color{itbmute}Seed median: DE = 8, PSO = 8, SPSRDEMMS = 8.}
     \end{column}
   \end{columns}
 \end{frame}
@@ -695,9 +694,9 @@
       \footnotesize
       \begin{enumerate}\setlength\itemsep{3.5pt}
         \item \textbf{Kinerja DE vs PSO Bergantung Lanskap}: PSO unggul pada fungsi unimodal (Sphere), sementara DE/rand/1/bin unggul pada multimodal \textit{non-separable} (Ackley $n=30$) dan Rastrigin $n=10$.
-        \item \textbf{Modifikasi jDE Efektif \& Stabil}: adaptasi $(F_i, CR_i)$ menang signifikan pada \textbf{5/8 skenario} atas DE dasar (Rastrigin $n=30$ mencapai $0{,}0000$; Rosenbrock $n=30$ turun ke $0{,}0017$) tanpa biaya evaluasi tambahan.
+        \item \textbf{Modifikasi SPSRDEMMS (Zamuda \& Brest, 2015)}: frekuensi randomisasi $(\tau_F=0{,}65, \tau_{CR}=0{,}14)$, reduksi populasi, dan mutasi ganda menang signifikan pada \textbf{5/8 skenario} atas DE (Rastrigin $n=30$ mencapai $0{,}0000$; Rosenbrock $n=30$ turun ke $2{,}17\times 10^{-4}$).
         \item \textbf{Kendala \& Batas Domain Sangat Menentukan}: pada kasus persediaan $(Q,r)$, kombinasi \textbf{Aturan Kelayakan Deb + \texttt{batas\_pantul}} menghilangkan \textit{boundary trapping} PSO (gap turun dari $386\%$ ke $0{,}0263\%$) dengan 100\% kelayakan pada semua algoritma.
-        \item \textbf{Rekomendasi Praktis}: gunakan \textbf{jDE + Deb + batas pantul} untuk keandalan tertinggi (rata-rata gap $0{,}0486\%$, SD $27{,}69$).
+        \item \textbf{Rekomendasi Praktis}: gunakan \textbf{SPSRDEMMS + Deb + batas pantul} untuk rata-rata terendah (gap $0{,}0842\%$, terburuk $163.260{,}75$).
       \end{enumerate}
     \end{column}
     \begin{column}{0.39\textwidth}
@@ -706,7 +705,7 @@
         \begin{itemize}\setlength\itemsep{2pt}
           \item \texttt{AOM\_T2\_Program\_Kelompok.ipynb}
           \item \texttt{AOM\_T2\_Hasil\_Kelompok.csv} (270 baris)
-          \item \texttt{AOM\_T2\_Hasil\_Kelompok.xlsx} (10 sheet)
+          \item \texttt{AOM\_T2\_Hasil\_Kelompok.xlsx} (13 sheet)
           \item \texttt{outputs/figures/*.png} (13 gambar, 300 dpi)
           \item \texttt{outputs/ringkasan\_laporan.md}
         \end{itemize}

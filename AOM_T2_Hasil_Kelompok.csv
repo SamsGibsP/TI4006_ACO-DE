@@ -1,271 +1,271 @@
 masalah,n,algoritma,konfigurasi,seed,hasil,waktu,layak
-Sphere,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",1,5.729295822383765e-71,0.1351737999357283,True
-Sphere,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",2,9.017560628958287e-70,0.12711669993586838,True
-Sphere,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",3,2.7245053997183025e-70,0.14648470003157854,True
-Sphere,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",4,2.8735750603011055e-71,0.13601920008659363,True
-Sphere,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",5,1.0179774916924772e-69,0.13719950011000037,True
-Sphere,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",6,1.3126772324167263e-70,0.13497649994678795,True
-Sphere,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",7,6.915440042752847e-70,0.16957150003872812,True
-Sphere,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",8,5.667321824330048e-71,0.15952549991197884,True
-Sphere,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",9,4.078026321543966e-70,0.13320840010419488,True
-Sphere,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",10,5.910819022052826e-70,0.1301998000126332,True
-Sphere,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",1,2.2111750387305387e-158,0.0920567000284791,True
-Sphere,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",2,5.209794754905704e-159,0.0945208000484854,True
-Sphere,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",3,1.0004599666501902e-160,0.11137280007824302,True
-Sphere,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",4,1.7601187881337015e-159,0.09699690015986562,True
-Sphere,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",5,3.203060147337351e-160,0.10234709992073476,True
-Sphere,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",6,4.198088486746731e-159,0.09378999983891845,True
-Sphere,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",7,2.9508787581547186e-161,0.09543289989233017,True
-Sphere,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",8,4.010994992863578e-157,0.09178599994629622,True
-Sphere,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",9,5.3197646727241665e-161,0.09310669987462461,True
-Sphere,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",10,1.1507363321698153e-158,0.08769389986991882,True
-Sphere,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",1,4.0199300812557175e-97,0.15287520014680922,True
-Sphere,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",2,4.955402578154953e-97,0.151752500096336,True
-Sphere,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",3,3.547412448337114e-96,0.1489442999009043,True
-Sphere,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",4,2.907000117343973e-94,0.15316749992780387,True
-Sphere,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",5,5.222867919866674e-96,0.1574200999457389,True
-Sphere,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",6,6.347525602082801e-95,0.14985649986192584,True
-Sphere,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",7,2.9265622729710537e-95,0.14654950005933642,True
-Sphere,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",8,2.2120839460235133e-96,0.1484858999028802,True
-Sphere,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",9,5.963111425033116e-97,0.1533659000415355,True
-Sphere,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",10,1.280951292883803e-94,0.16040139994584024,True
-Rosenbrock,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",1,0.3511607579498126,0.14103359985165298,True
-Rosenbrock,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",2,0.017177309811975305,0.14122490002773702,True
-Rosenbrock,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",3,0.004361771263944848,0.14203289989382029,True
-Rosenbrock,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",4,0.004204517616775623,0.14395880000665784,True
-Rosenbrock,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",5,0.009006015852201555,0.145380400121212,True
-Rosenbrock,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",6,0.0040342769070064064,0.1558818998746574,True
-Rosenbrock,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",7,0.006264217950136795,0.1524507999420166,True
-Rosenbrock,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",8,0.2895506867721149,0.16083240020088851,True
-Rosenbrock,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",9,0.025931069229642147,0.16451889998279512,True
-Rosenbrock,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",10,0.0024399068062802304,0.16764150001108646,True
-Rosenbrock,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",1,3.990175937538833,0.1411856000777334,True
-Rosenbrock,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",2,0.0036961079833969963,0.13577309995889664,True
-Rosenbrock,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",3,0.0055950732244903585,0.1406664999667555,True
-Rosenbrock,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",4,0.00420892075302671,0.12856550002470613,True
-Rosenbrock,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",5,0.0020416640514021402,0.12966670002788305,True
-Rosenbrock,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",6,0.018982219897591645,0.12055979995056987,True
-Rosenbrock,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",7,4.027944944868933,0.12835839996114373,True
-Rosenbrock,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",8,0.0008078377313600518,0.12799129984341562,True
-Rosenbrock,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",9,0.004022865234825174,0.13402189989574254,True
-Rosenbrock,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",10,0.0077440202894132415,0.12415149994194508,True
-Rosenbrock,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",1,2.807609648611401e-16,0.1695379999000579,True
-Rosenbrock,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",2,9.079619881628572e-19,0.16482129995711148,True
-Rosenbrock,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",3,2.926241792546401e-21,0.17913579987362027,True
-Rosenbrock,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",4,1.8219707894016332e-19,0.16453099995851517,True
-Rosenbrock,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",5,4.187294087027463e-17,0.16612850013189018,True
-Rosenbrock,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",6,1.5709957890206068e-15,0.16496269986964762,True
-Rosenbrock,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",7,7.420222889735142e-30,0.16553339990787208,True
-Rosenbrock,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",8,1.90214980589037e-20,0.16060810000635684,True
-Rosenbrock,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",9,2.444354270579627e-17,0.160474699921906,True
-Rosenbrock,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",10,5.9196481174201016e-21,0.1670095999725163,True
-Rastrigin,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",1,0.0,0.16095699998550117,True
-Rastrigin,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",2,0.0,0.16361469984985888,True
-Rastrigin,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",3,0.0,0.15111480001360178,True
-Rastrigin,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",4,0.0,0.1409339001402259,True
-Rastrigin,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",5,0.0,0.13912500021979213,True
-Rastrigin,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",6,0.0,0.14445869997143745,True
-Rastrigin,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",7,0.0,0.15816859994083643,True
-Rastrigin,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",8,0.0,0.1417477000504732,True
-Rastrigin,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",9,0.0,0.14080179994925857,True
-Rastrigin,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",10,0.0,0.1421717000193894,True
-Rastrigin,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",1,10.944539552388036,0.10320420004427433,True
-Rastrigin,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",2,0.9949590570932969,0.10395790007896721,True
-Rastrigin,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",3,3.979836228373159,0.102025399915874,True
-Rastrigin,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",4,3.979836228373159,0.10345950000919402,True
-Rastrigin,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",5,15.919329800035428,0.1023038998246193,True
-Rastrigin,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",6,11.93949860948132,0.10263970005325973,True
-Rastrigin,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",7,4.974795285466456,0.10451380000449717,True
-Rastrigin,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",8,4.974795285466456,0.10409359983168542,True
-Rastrigin,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",9,8.954626476020536,0.10879309987649322,True
-Rastrigin,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",10,3.979836228373159,0.1036533999722451,True
-Rastrigin,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",1,0.0,0.16338020004332066,True
-Rastrigin,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",2,0.0,0.17244250001385808,True
-Rastrigin,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",3,0.0,0.1730109998025,True
-Rastrigin,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",4,0.0,0.16713870014064014,True
-Rastrigin,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",5,0.0,0.16724959993734956,True
-Rastrigin,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",6,0.0,0.16453619999811053,True
-Rastrigin,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",7,0.0,0.16593479993753135,True
-Rastrigin,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",8,0.0,0.16728499997407198,True
-Rastrigin,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",9,0.0,0.16157309990376234,True
-Rastrigin,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",10,0.0,0.16210309998132288,True
-Ackley,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",1,3.9968028886505635e-15,0.15267550013959408,True
-Ackley,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",2,3.9968028886505635e-15,0.1481549001764506,True
-Ackley,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",3,3.9968028886505635e-15,0.16831679991446435,True
-Ackley,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",4,3.9968028886505635e-15,0.15766459982842207,True
-Ackley,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",5,3.9968028886505635e-15,0.15406260010786355,True
-Ackley,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",6,3.9968028886505635e-15,0.1543072999920696,True
-Ackley,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",7,3.9968028886505635e-15,0.15189229999668896,True
-Ackley,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",8,4.440892098500626e-16,0.1531974000390619,True
-Ackley,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",9,3.9968028886505635e-15,0.1552011000458151,True
-Ackley,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",10,3.9968028886505635e-15,0.15380589989945292,True
-Ackley,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",1,3.9968028886505635e-15,0.12509840005077422,True
-Ackley,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",2,3.9968028886505635e-15,0.12261459999717772,True
-Ackley,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",3,3.9968028886505635e-15,0.12273369985632598,True
-Ackley,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",4,3.9968028886505635e-15,0.12497749994508922,True
-Ackley,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",5,3.9968028886505635e-15,0.1225462001748383,True
-Ackley,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",6,3.9968028886505635e-15,0.12374139996245503,True
-Ackley,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",7,3.9968028886505635e-15,0.12423199997283518,True
-Ackley,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",8,3.9968028886505635e-15,0.13054170017130673,True
-Ackley,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",9,3.9968028886505635e-15,0.1338748000562191,True
-Ackley,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",10,3.9968028886505635e-15,0.1307842000387609,True
-Ackley,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",1,3.9968028886505635e-15,0.17825470003299415,True
-Ackley,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",2,4.440892098500626e-16,0.1779088000766933,True
-Ackley,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",3,4.440892098500626e-16,0.17737790010869503,True
-Ackley,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",4,3.9968028886505635e-15,0.18431339995004237,True
-Ackley,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",5,3.9968028886505635e-15,0.18443370005115867,True
-Ackley,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",6,3.9968028886505635e-15,0.17752020014449954,True
-Ackley,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",7,3.9968028886505635e-15,0.1800511998590082,True
-Ackley,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",8,3.9968028886505635e-15,0.1787749999202788,True
-Ackley,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",9,3.9968028886505635e-15,0.1769400998018682,True
-Ackley,10,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",10,3.9968028886505635e-15,0.17928269994445145,True
-Sphere,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",1,2.268390886470274e-48,0.40630050003528595,True
-Sphere,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",2,4.552317496162303e-48,0.41507310001179576,True
-Sphere,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",3,3.1087031728211116e-48,0.4001766999717802,True
-Sphere,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",4,6.0936895108359574e-49,0.40622180001810193,True
-Sphere,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",5,5.552816820536596e-48,0.44144159997813404,True
-Sphere,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",6,3.516275259246739e-48,0.41314749978482723,True
-Sphere,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",7,3.932402181064862e-48,0.4073135999497026,True
-Sphere,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",8,2.576938720820953e-48,0.40624829987064004,True
-Sphere,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",9,8.199751052869137e-48,0.4171603999566287,True
-Sphere,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",10,5.327267732196692e-48,0.4222357999533415,True
-Sphere,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",1,1.8694997408202797e-150,0.34588650008663535,True
-Sphere,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",2,4.8369875499828e-158,0.34205069998279214,True
-Sphere,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",3,9.535809201212179e-161,0.3372581999283284,True
-Sphere,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",4,1.5037685962021624e-165,0.33955959999002516,True
-Sphere,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",5,4.635481567025222e-162,0.35109829995781183,True
-Sphere,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",6,2.0585380203506815e-165,0.3654118999838829,True
-Sphere,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",7,1.2688295234564835e-162,0.3410885001067072,True
-Sphere,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",8,1.2834706799999352e-173,0.33552740002050996,True
-Sphere,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",9,5.0183911159300066e-169,0.33327249996364117,True
-Sphere,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",10,2.3330409123436985e-169,0.34818050009198487,True
-Sphere,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",1,8.578285276666977e-126,0.4756162001285702,True
-Sphere,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",2,6.502798843356035e-128,0.48999580019153655,True
-Sphere,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",3,4.2709861825144295e-129,0.5085006000008434,True
-Sphere,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",4,9.510870046203126e-127,0.535318800015375,True
-Sphere,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",5,8.227384801344247e-128,0.5429889999795705,True
-Sphere,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",6,7.516321256398203e-129,0.49721619999036193,True
-Sphere,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",7,1.6298829335004766e-128,0.5045812998432666,True
-Sphere,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",8,1.8090036020654453e-127,0.5140999997965991,True
-Sphere,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",9,1.275900988824998e-127,0.5155943999998271,True
-Sphere,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",10,2.85138689743788e-129,0.5084581000264734,True
-Rosenbrock,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",1,9.827463888599764,0.4805993000045419,True
-Rosenbrock,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",2,9.764978941413428,0.46830309997312725,True
-Rosenbrock,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",3,9.309883080205209,0.4510652997996658,True
-Rosenbrock,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",4,9.31869044547961,0.46502140001393855,True
-Rosenbrock,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",5,9.359534251155116,0.46887109987437725,True
-Rosenbrock,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",6,8.953393524004914,0.4719209000468254,True
-Rosenbrock,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",7,9.394208612595657,0.4719491000287235,True
-Rosenbrock,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",8,9.574374773618647,0.49135560006834567,True
-Rosenbrock,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",9,9.59888286307204,0.5012509999796748,True
-Rosenbrock,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",10,9.562436234990509,0.4804889999795705,True
-Rosenbrock,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",1,0.09474677581497323,0.42036190000362694,True
-Rosenbrock,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",2,0.2995434395327021,0.43642010004259646,True
-Rosenbrock,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",3,3018.5836521460355,0.4379143000114709,True
-Rosenbrock,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",4,0.042582467423935545,0.43125079991295934,True
-Rosenbrock,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",5,3.9867912251797346,0.4391870000399649,True
-Rosenbrock,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",6,6.58343087844105,0.44020610000006855,True
-Rosenbrock,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",7,0.00047089578149563593,0.4485630001872778,True
-Rosenbrock,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",8,71.57984691554651,0.42888180003501475,True
-Rosenbrock,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",9,1.2231977222757764e-05,0.4173466998618096,True
-Rosenbrock,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",10,0.07188014511330092,0.42741520004346967,True
-Rosenbrock,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",1,0.0002780036381124806,0.5775174000300467,True
-Rosenbrock,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",2,0.016315511104086366,0.5479673000518233,True
-Rosenbrock,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",3,3.053748008783638e-14,0.5761752999387681,True
-Rosenbrock,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",4,2.9912407110435225e-05,0.5670129999052733,True
-Rosenbrock,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",5,3.3751138939008212e-06,0.5713355001062155,True
-Rosenbrock,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",6,1.2506364625097465e-05,0.5751058999449015,True
-Rosenbrock,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",7,8.379494382508841e-05,0.5516993999481201,True
-Rosenbrock,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",8,2.3606677403212063e-05,0.5400567997712642,True
-Rosenbrock,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",9,1.4152933364206282e-07,0.5508576999418437,True
-Rosenbrock,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",10,1.9700903298308864e-05,0.5557016001548618,True
-Rastrigin,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",1,116.78643672515628,0.5291871998924762,True
-Rastrigin,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",2,91.54416481903465,0.5290288999676704,True
-Rastrigin,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",3,110.40104001747017,0.5134716001339257,True
-Rastrigin,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",4,101.42079423332822,0.5502575999125838,True
-Rastrigin,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",5,105.32947529076688,0.5267698001116514,True
-Rastrigin,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",6,95.58059314229007,0.547756299842149,True
-Rastrigin,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",7,118.1081394167002,0.5286753999534994,True
-Rastrigin,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",8,117.37230747712977,0.5576432000380009,True
-Rastrigin,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",9,112.67087087767149,0.5465770000591874,True
-Rastrigin,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",10,97.04822692349279,0.530170900048688,True
-Rastrigin,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",1,58.70248855906544,0.4097980000078678,True
-Rastrigin,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",2,114.41984640862279,0.4201727998442948,True
-Rastrigin,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",3,76.61165046571352,0.43703829986043274,True
-Rastrigin,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",4,82.5813745359207,0.4262411999516189,True
-Rastrigin,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",5,55.71761138778555,0.422020300058648,True
-Rastrigin,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",6,79.59651756135531,0.41622380004264414,True
-Rastrigin,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",7,58.70250875577989,0.4330072000157088,True
-Rastrigin,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",8,57.707468728931815,0.42304339981637895,True
-Rastrigin,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",9,77.60658932609243,0.4059836999513209,True
-Rastrigin,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",10,108.45025977961444,0.4064492001198232,True
-Rastrigin,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",1,0.0,0.5748023998457938,True
-Rastrigin,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",2,0.0,0.5680078000295907,True
-Rastrigin,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",3,0.0,0.5728623000904918,True
-Rastrigin,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",4,0.0,0.5669348000083119,True
-Rastrigin,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",5,0.0,0.5607611001469195,True
-Rastrigin,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",6,0.0,0.5688670999370515,True
-Rastrigin,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",7,0.0,0.5737546000164002,True
-Rastrigin,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",8,0.0,0.5648711000103503,True
-Rastrigin,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",9,0.0,0.5650683999992907,True
-Rastrigin,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",10,0.0,0.5754476999863982,True
-Ackley,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",1,7.549516567451064e-15,0.5112483999691904,True
-Ackley,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",2,3.9968028886505635e-15,0.5365071000996977,True
-Ackley,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",3,3.9968028886505635e-15,0.5078960999380797,True
-Ackley,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",4,3.9968028886505635e-15,0.5095140000339597,True
-Ackley,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",5,3.9968028886505635e-15,0.5091775001492351,True
-Ackley,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",6,3.9968028886505635e-15,0.5328246999997646,True
-Ackley,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",7,3.9968028886505635e-15,0.5105934999883175,True
-Ackley,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",8,7.549516567451064e-15,0.5075781000778079,True
-Ackley,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",9,7.549516567451064e-15,0.5072357000317425,True
-Ackley,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",10,7.549516567451064e-15,0.5282572000287473,True
-Ackley,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",1,2.5795345675577583,0.46455400018021464,True
-Ackley,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",2,1.5017465674514807,0.4729096000082791,True
-Ackley,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",3,3.284290452492361,0.4916581001598388,True
-Ackley,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",4,1.4654943925052066e-14,0.4699363000690937,True
-Ackley,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",5,1.6462236331031161,0.47543700016103685,True
-Ackley,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",6,1.5017465674514772,0.46850370010361075,True
-Ackley,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",7,2.1200533615989525,0.48921769997105,True
-Ackley,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",8,0.9313046018168305,0.47116010007448494,True
-Ackley,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",9,1.6462236331031126,0.47676769993267953,True
-Ackley,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",10,1.3404212878723176,0.4685068998951465,True
-Ackley,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",1,3.9968028886505635e-15,0.5835482999682426,True
-Ackley,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",2,3.9968028886505635e-15,0.5749542000703514,True
-Ackley,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",3,3.9968028886505635e-15,0.5931233000010252,True
-Ackley,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",4,3.9968028886505635e-15,0.5948620999697596,True
-Ackley,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",5,3.9968028886505635e-15,0.5845702001824975,True
-Ackley,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",6,3.9968028886505635e-15,0.5876837000250816,True
-Ackley,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",7,3.9968028886505635e-15,0.6032687998376787,True
-Ackley,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",8,3.9968028886505635e-15,0.5771830999292433,True
-Ackley,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",9,3.9968028886505635e-15,0.5821118999738246,True
-Ackley,30,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=proyeksi, sinkron=True",10,3.9968028886505635e-15,0.5973120999988168,True
-"Persediaan (Q,r)",20,DE,"NP=50, F=0.6, CR=0.5, batas=pantul, kendala=Deb, sinkron=True",1,163340.51172083488,0.20461739995516837,True
-"Persediaan (Q,r)",20,DE,"NP=50, F=0.6, CR=0.5, batas=pantul, kendala=Deb, sinkron=True",2,163303.94492342765,0.20736760017462075,True
-"Persediaan (Q,r)",20,DE,"NP=50, F=0.6, CR=0.5, batas=pantul, kendala=Deb, sinkron=True",3,163220.38465665063,0.20556970010511577,True
-"Persediaan (Q,r)",20,DE,"NP=50, F=0.6, CR=0.5, batas=pantul, kendala=Deb, sinkron=True",4,163401.5133111166,0.1985049000941217,True
-"Persediaan (Q,r)",20,DE,"NP=50, F=0.6, CR=0.5, batas=pantul, kendala=Deb, sinkron=True",5,163378.12142142828,0.2275756997987628,True
-"Persediaan (Q,r)",20,DE,"NP=50, F=0.6, CR=0.5, batas=pantul, kendala=Deb, sinkron=True",6,163292.89666895068,0.22208770015276968,True
-"Persediaan (Q,r)",20,DE,"NP=50, F=0.6, CR=0.5, batas=pantul, kendala=Deb, sinkron=True",7,163324.93169313195,0.2178771998733282,True
-"Persediaan (Q,r)",20,DE,"NP=50, F=0.6, CR=0.5, batas=pantul, kendala=Deb, sinkron=True",8,163327.98227313353,0.21033659996464849,True
-"Persediaan (Q,r)",20,DE,"NP=50, F=0.6, CR=0.5, batas=pantul, kendala=Deb, sinkron=True",9,163351.51892234758,0.21357019990682602,True
-"Persediaan (Q,r)",20,DE,"NP=50, F=0.6, CR=0.5, batas=pantul, kendala=Deb, sinkron=True",10,163276.2638545225,0.20489759999327362,True
-"Persediaan (Q,r)",20,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=pantul, kendala=Deb",1,163428.8489174877,0.2613260999787599,True
-"Persediaan (Q,r)",20,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=pantul, kendala=Deb",2,163019.6288984767,0.31060880003497005,True
-"Persediaan (Q,r)",20,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=pantul, kendala=Deb",3,163205.60602407216,0.2617478999309242,True
-"Persediaan (Q,r)",20,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=pantul, kendala=Deb",4,163029.82012285068,0.25932459998875856,True
-"Persediaan (Q,r)",20,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=pantul, kendala=Deb",5,163034.15982892967,0.2972778999246657,True
-"Persediaan (Q,r)",20,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=pantul, kendala=Deb",6,163219.16597336356,0.26469739992171526,True
-"Persediaan (Q,r)",20,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=pantul, kendala=Deb",7,163055.0936148015,0.2678201999515295,True
-"Persediaan (Q,r)",20,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=pantul, kendala=Deb",8,163173.83804748236,0.2593700001016259,True
-"Persediaan (Q,r)",20,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=pantul, kendala=Deb",9,163064.77542608735,0.26198589988052845,True
-"Persediaan (Q,r)",20,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=pantul, kendala=Deb",10,163302.88236686488,0.258131799986586,True
-"Persediaan (Q,r)",20,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=pantul, kendala=Deb, sinkron=True",1,163065.6226161445,0.21585309994406998,True
-"Persediaan (Q,r)",20,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=pantul, kendala=Deb, sinkron=True",2,163041.48249658174,0.22254609991796315,True
-"Persediaan (Q,r)",20,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=pantul, kendala=Deb, sinkron=True",3,163041.2792663234,0.21530969999730587,True
-"Persediaan (Q,r)",20,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=pantul, kendala=Deb, sinkron=True",4,163039.47293115954,0.21999490004964173,True
-"Persediaan (Q,r)",20,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=pantul, kendala=Deb, sinkron=True",5,163126.3612687783,0.21907939994707704,True
-"Persediaan (Q,r)",20,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=pantul, kendala=Deb, sinkron=True",6,163060.21842470655,0.23206420009955764,True
-"Persediaan (Q,r)",20,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=pantul, kendala=Deb, sinkron=True",7,163035.59905576234,0.21838889992795885,True
-"Persediaan (Q,r)",20,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=pantul, kendala=Deb, sinkron=True",8,163035.69944498327,0.2116857001092285,True
-"Persediaan (Q,r)",20,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=pantul, kendala=Deb, sinkron=True",9,163044.15893705605,0.2172388001345098,True
-"Persediaan (Q,r)",20,jDE,"NP=50, Fl=0.1, Fu=0.9, tau=0.1, batas=pantul, kendala=Deb, sinkron=True",10,163069.03892685278,0.2121949999127537,True
+Sphere,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",1,5.729295822383765e-71,0.16811829998914618,True
+Sphere,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",2,9.017560628958287e-70,0.15904140000930056,True
+Sphere,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",3,2.7245053997183025e-70,0.1741123000101652,True
+Sphere,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",4,2.8735750603011055e-71,0.16202600000542589,True
+Sphere,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",5,1.0179774916924772e-69,0.18138019999605604,True
+Sphere,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",6,1.3126772324167263e-70,0.22720860000117682,True
+Sphere,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",7,6.915440042752847e-70,0.1697104000049876,True
+Sphere,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",8,5.667321824330048e-71,0.16819699999177828,True
+Sphere,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",9,4.078026321543966e-70,0.1741526999976486,True
+Sphere,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",10,5.910819022052826e-70,0.15785129999858327,True
+Sphere,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",1,2.2111750387305387e-158,0.10783330000413116,True
+Sphere,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",2,5.209794754905704e-159,0.10977320000529289,True
+Sphere,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",3,1.0004599666501902e-160,0.10911910000140779,True
+Sphere,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",4,1.7601187881337015e-159,0.10882510000374168,True
+Sphere,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",5,3.203060147337351e-160,0.1095086999994237,True
+Sphere,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",6,4.198088486746731e-159,0.10590750000847038,True
+Sphere,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",7,2.9508787581547186e-161,0.10913010001240764,True
+Sphere,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",8,4.010994992863578e-157,0.10534419999748934,True
+Sphere,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",9,5.3197646727241665e-161,0.1133447000029264,True
+Sphere,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",10,1.1507363321698153e-158,0.11007439999957569,True
+Sphere,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",1,2.1256584753139602e-74,1.2999320999952033,True
+Sphere,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",2,3.3975930087130504e-78,1.5536952999973437,True
+Sphere,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",3,1.0148936314961356e-77,1.481628900000942,True
+Sphere,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",4,6.20182560739859e-75,1.3050878000067314,True
+Sphere,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",5,9.240959326840852e-72,1.5721489999996265,True
+Sphere,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",6,1.6812771516688166e-73,1.042791900006705,True
+Sphere,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",7,3.688874254742807e-75,0.7320293999946443,True
+Sphere,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",8,2.3608864788684963e-78,0.6675260000047274,True
+Sphere,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",9,4.2319749455888173e-75,0.698923999996623,True
+Sphere,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",10,3.602473742457024e-72,0.7134420999936992,True
+Rosenbrock,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",1,0.3511607579498126,0.1669073999946704,True
+Rosenbrock,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",2,0.017177309811975305,0.18385480000870302,True
+Rosenbrock,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",3,0.004361771263944848,0.18204069999046624,True
+Rosenbrock,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",4,0.004204517616775623,0.20366009999997914,True
+Rosenbrock,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",5,0.009006015852201555,0.23391070000070613,True
+Rosenbrock,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",6,0.0040342769070064064,0.1854927999956999,True
+Rosenbrock,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",7,0.006264217950136795,0.17961760000616778,True
+Rosenbrock,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",8,0.2895506867721149,0.17191689999890514,True
+Rosenbrock,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",9,0.025931069229642147,0.21562779998930637,True
+Rosenbrock,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",10,0.0024399068062802304,0.24739550000231247,True
+Rosenbrock,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",1,3.990175937538833,0.13309849999495782,True
+Rosenbrock,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",2,0.0036961079833969963,0.1498308000009274,True
+Rosenbrock,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",3,0.0055950732244903585,0.12833079999836627,True
+Rosenbrock,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",4,0.00420892075302671,0.13791579999087844,True
+Rosenbrock,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",5,0.0020416640514021402,0.13274529999762308,True
+Rosenbrock,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",6,0.018982219897591645,0.13966480000817683,True
+Rosenbrock,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",7,4.027944944868933,0.1380254999967292,True
+Rosenbrock,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",8,0.0008078377313600518,0.13740300000063144,True
+Rosenbrock,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",9,0.004022865234825174,0.14369309999165125,True
+Rosenbrock,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",10,0.0077440202894132415,0.13213749999704305,True
+Rosenbrock,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",1,7.728567831939348e-21,0.7427796999982093,True
+Rosenbrock,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",2,3.703678441957675e-23,0.7673322000046028,True
+Rosenbrock,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",3,2.2557697183461216e-19,0.728870500010089,True
+Rosenbrock,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",4,1.125238223752352e-17,0.6892538999964017,True
+Rosenbrock,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",5,5.748391290697964e-22,0.6558903999975882,True
+Rosenbrock,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",6,2.8405649420638706e-19,0.6683979000081308,True
+Rosenbrock,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",7,2.926851821689475e-20,0.6660814000060782,True
+Rosenbrock,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",8,1.3645741958596983e-23,0.6702217999991262,True
+Rosenbrock,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",9,1.785540259850575e-20,0.670829099995899,True
+Rosenbrock,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",10,3.133655405263432e-21,0.6703273999883095,True
+Rastrigin,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",1,0.0,0.17323269999178592,True
+Rastrigin,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",2,0.0,0.18226320001122076,True
+Rastrigin,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",3,0.0,0.1758133999974234,True
+Rastrigin,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",4,0.0,0.19676810000964906,True
+Rastrigin,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",5,0.0,0.1850851000053808,True
+Rastrigin,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",6,0.0,0.1926999999996042,True
+Rastrigin,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",7,0.0,0.19221570000809152,True
+Rastrigin,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",8,0.0,0.2139991000003647,True
+Rastrigin,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",9,0.0,0.19072450000385288,True
+Rastrigin,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",10,0.0,0.1712413000059314,True
+Rastrigin,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",1,10.944539552388036,0.1198187000118196,True
+Rastrigin,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",2,0.9949590570932969,0.1278664999990724,True
+Rastrigin,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",3,3.979836228373159,0.11793480000051204,True
+Rastrigin,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",4,3.979836228373159,0.1198216000047978,True
+Rastrigin,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",5,15.919329800035428,0.12632969999685884,True
+Rastrigin,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",6,11.93949860948132,0.11581260000821203,True
+Rastrigin,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",7,4.974795285466456,0.11302859999705106,True
+Rastrigin,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",8,4.974795285466456,0.1314905000035651,True
+Rastrigin,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",9,8.954626476020536,0.1196083999966504,True
+Rastrigin,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",10,3.979836228373159,0.12060639999981504,True
+Rastrigin,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",1,0.0,0.6124914999963949,True
+Rastrigin,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",2,0.0,0.6146810000063851,True
+Rastrigin,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",3,0.0,0.6041170999960741,True
+Rastrigin,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",4,0.0,0.6200795000040671,True
+Rastrigin,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",5,0.0,0.6321297999966191,True
+Rastrigin,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",6,0.0,0.6186334999947576,True
+Rastrigin,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",7,0.0,0.6189120000053663,True
+Rastrigin,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",8,0.0,0.6304474000062328,True
+Rastrigin,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",9,0.0,0.6075143000052776,True
+Rastrigin,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",10,0.0,0.6276383000076748,True
+Ackley,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",1,3.9968028886505635e-15,0.1933705999981612,True
+Ackley,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",2,3.9968028886505635e-15,0.18988220000755973,True
+Ackley,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",3,3.9968028886505635e-15,0.189039100005175,True
+Ackley,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",4,3.9968028886505635e-15,0.19608330000482965,True
+Ackley,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",5,3.9968028886505635e-15,0.19701189998886548,True
+Ackley,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",6,3.9968028886505635e-15,0.1868735000025481,True
+Ackley,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",7,3.9968028886505635e-15,0.19367229999625124,True
+Ackley,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",8,4.440892098500626e-16,0.18540909999865107,True
+Ackley,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",9,3.9968028886505635e-15,0.19491310000012163,True
+Ackley,10,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",10,3.9968028886505635e-15,0.18863930000225082,True
+Ackley,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",1,3.9968028886505635e-15,0.13781200000084937,True
+Ackley,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",2,3.9968028886505635e-15,0.14924539999628905,True
+Ackley,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",3,3.9968028886505635e-15,0.14984319999348372,True
+Ackley,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",4,3.9968028886505635e-15,0.15387139999074861,True
+Ackley,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",5,3.9968028886505635e-15,0.1518826999963494,True
+Ackley,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",6,3.9968028886505635e-15,0.13885920000029728,True
+Ackley,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",7,3.9968028886505635e-15,0.15303850000782404,True
+Ackley,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",8,3.9968028886505635e-15,0.13991900000837632,True
+Ackley,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",9,3.9968028886505635e-15,0.15697979999822564,True
+Ackley,10,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",10,3.9968028886505635e-15,0.14085859998886008,True
+Ackley,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",1,3.9968028886505635e-15,0.6396108000044478,True
+Ackley,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",2,3.9968028886505635e-15,0.650385599990841,True
+Ackley,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",3,3.9968028886505635e-15,0.6494578999991063,True
+Ackley,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",4,3.9968028886505635e-15,0.6418846000015037,True
+Ackley,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",5,3.9968028886505635e-15,0.6591631000046618,True
+Ackley,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",6,3.9968028886505635e-15,0.6427153000113321,True
+Ackley,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",7,3.9968028886505635e-15,0.6459015000000363,True
+Ackley,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",8,3.9968028886505635e-15,0.6518256999988807,True
+Ackley,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",9,3.9968028886505635e-15,0.6692426000081468,True
+Ackley,10,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",10,3.9968028886505635e-15,0.7002561999979662,True
+Sphere,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",1,2.268390886470274e-48,0.4864218000002438,True
+Sphere,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",2,4.552317496162303e-48,0.5264829999941867,True
+Sphere,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",3,3.1087031728211116e-48,0.5185912999877473,True
+Sphere,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",4,6.0936895108359574e-49,0.49419189999753144,True
+Sphere,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",5,5.552816820536596e-48,0.5028302999999141,True
+Sphere,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",6,3.516275259246739e-48,0.5249704000016209,True
+Sphere,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",7,3.932402181064862e-48,0.5154099000064889,True
+Sphere,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",8,2.576938720820953e-48,0.4806761999934679,True
+Sphere,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",9,8.199751052869137e-48,0.49617359999683686,True
+Sphere,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",10,5.327267732196692e-48,0.5031554000015603,True
+Sphere,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",1,1.8694997408202797e-150,0.4041960000031395,True
+Sphere,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",2,4.8369875499828e-158,0.40760920000320766,True
+Sphere,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",3,9.535809201212179e-161,0.3782245000038529,True
+Sphere,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",4,1.5037685962021624e-165,0.3963258000003407,True
+Sphere,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",5,4.635481567025222e-162,0.3788805000076536,True
+Sphere,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",6,2.0585380203506815e-165,0.4138617999997223,True
+Sphere,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",7,1.2688295234564835e-162,0.39507210000010673,True
+Sphere,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",8,1.2834706799999352e-173,0.39166979999572504,True
+Sphere,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",9,5.0183911159300066e-169,0.3736654000094859,True
+Sphere,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",10,2.3330409123436985e-169,0.42826440000499133,True
+Sphere,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",1,7.660160465436847e-75,2.05155289999675,True
+Sphere,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",2,3.5638000409897756e-72,2.026438800006872,True
+Sphere,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",3,1.0839810682846455e-74,2.0194468999980018,True
+Sphere,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",4,3.0889804933644455e-77,2.0249900999915553,True
+Sphere,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",5,7.130624128568556e-76,1.9899272999900859,True
+Sphere,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",6,3.0223654239887254e-76,1.9986678999994183,True
+Sphere,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",7,2.3033675422715164e-75,1.9588030000013532,True
+Sphere,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",8,2.5849449137334845e-76,2.002500799993868,True
+Sphere,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",9,1.589547475631625e-76,1.9720244000054663,True
+Sphere,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",10,1.8345769328727243e-72,2.538293399993563,True
+Rosenbrock,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",1,9.827463888599764,0.5625278999941656,True
+Rosenbrock,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",2,9.764978941413428,0.5978924999944866,True
+Rosenbrock,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",3,9.309883080205209,0.5460209000011673,True
+Rosenbrock,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",4,9.31869044547961,0.5419915999955265,True
+Rosenbrock,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",5,9.359534251155116,0.5451393999974243,True
+Rosenbrock,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",6,8.953393524004914,0.5781176000018604,True
+Rosenbrock,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",7,9.394208612595657,0.5867512999975588,True
+Rosenbrock,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",8,9.574374773618647,0.5661442999989958,True
+Rosenbrock,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",9,9.59888286307204,0.5851205999933882,True
+Rosenbrock,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",10,9.562436234990509,0.5682147999905283,True
+Rosenbrock,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",1,0.09474677581497323,0.6001661000045715,True
+Rosenbrock,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",2,0.2995434395327021,0.5329567000007955,True
+Rosenbrock,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",3,3018.5836521460355,0.493528699997114,True
+Rosenbrock,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",4,0.042582467423935545,0.5276863000035519,True
+Rosenbrock,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",5,3.9867912251797346,0.4718794000073103,True
+Rosenbrock,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",6,6.58343087844105,0.4664257999975234,True
+Rosenbrock,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",7,0.00047089578149563593,0.5394241000030888,True
+Rosenbrock,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",8,71.57984691554651,0.4910652999969898,True
+Rosenbrock,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",9,1.2231977222757764e-05,0.4562123999930918,True
+Rosenbrock,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",10,0.07188014511330092,0.481266400005552,True
+Rosenbrock,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",1,1.3222521212425558e-05,3.8828323999914574,True
+Rosenbrock,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",2,6.565876889077845e-05,2.7086501000012504,True
+Rosenbrock,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",3,1.3192896330928258e-07,2.060177499995916,True
+Rosenbrock,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",4,0.0016538201444711712,2.035257299998193,True
+Rosenbrock,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",5,6.178826188279048e-06,2.0283059000066714,True
+Rosenbrock,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",6,1.7447568920095328e-06,2.048734500000137,True
+Rosenbrock,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",7,0.00028340591122135366,1.9993973999953596,True
+Rosenbrock,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",8,5.828861395601955e-05,2.0990928999963216,True
+Rosenbrock,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",9,7.447873890605437e-06,1.8307563999987906,True
+Rosenbrock,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",10,8.174709203705506e-05,1.7937291999987792,True
+Rastrigin,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",1,116.78643672515628,0.6614789000013843,True
+Rastrigin,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",2,91.54416481903465,0.6047450999903958,True
+Rastrigin,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",3,110.40104001747017,0.7129008000047179,True
+Rastrigin,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",4,101.42079423332822,0.675710399998934,True
+Rastrigin,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",5,105.32947529076688,0.7047827000060352,True
+Rastrigin,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",6,95.58059314229007,0.6584956000006059,True
+Rastrigin,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",7,118.1081394167002,0.6575879999872996,True
+Rastrigin,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",8,117.37230747712977,0.6535375999956159,True
+Rastrigin,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",9,112.67087087767149,0.6615528999973321,True
+Rastrigin,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",10,97.04822692349279,0.6772136999934446,True
+Rastrigin,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",1,58.70248855906544,0.48079519999737386,True
+Rastrigin,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",2,114.41984640862279,0.4695739000017056,True
+Rastrigin,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",3,76.61165046571352,0.4833351999986917,True
+Rastrigin,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",4,82.5813745359207,0.46044130000518635,True
+Rastrigin,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",5,55.71761138778555,0.4499800000048708,True
+Rastrigin,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",6,79.59651756135531,0.46668000001227483,True
+Rastrigin,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",7,58.70250875577989,0.46784490000572987,True
+Rastrigin,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",8,57.707468728931815,0.444111899996642,True
+Rastrigin,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",9,77.60658932609243,0.49030689999926835,True
+Rastrigin,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",10,108.45025977961444,0.4603821000055177,True
+Rastrigin,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",1,0.0,1.7426016999961575,True
+Rastrigin,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",2,0.0,1.7130238999961875,True
+Rastrigin,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",3,0.0,1.7209875999978976,True
+Rastrigin,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",4,0.0,1.7760469000058947,True
+Rastrigin,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",5,0.0,1.9235637000092538,True
+Rastrigin,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",6,0.0,1.9290369999944232,True
+Rastrigin,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",7,0.0,1.9200846000021556,True
+Rastrigin,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",8,0.0,1.9229152999905637,True
+Rastrigin,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",9,0.0,1.925232399997185,True
+Rastrigin,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",10,0.0,1.8905048000015086,True
+Ackley,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",1,7.549516567451064e-15,0.6364702999999281,True
+Ackley,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",2,3.9968028886505635e-15,0.5841210999933537,True
+Ackley,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",3,3.9968028886505635e-15,0.6470906999893486,True
+Ackley,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",4,3.9968028886505635e-15,0.6694905000040308,True
+Ackley,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",5,3.9968028886505635e-15,0.635815100002219,True
+Ackley,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",6,3.9968028886505635e-15,0.60511449999467,True
+Ackley,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",7,3.9968028886505635e-15,0.6116875000006985,True
+Ackley,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",8,7.549516567451064e-15,0.6622732999967411,True
+Ackley,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",9,7.549516567451064e-15,0.6607052000035765,True
+Ackley,30,DE,"NP=50, F=0.6, CR=0.5, batas=proyeksi, sinkron=True",10,7.549516567451064e-15,0.6756303999864031,True
+Ackley,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",1,2.5795345675577583,0.553575699988869,True
+Ackley,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",2,1.5017465674514807,0.5476616999949329,True
+Ackley,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",3,3.284290452492361,0.8023060999985319,True
+Ackley,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",4,1.4654943925052066e-14,1.068169799997122,True
+Ackley,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",5,1.6462236331031161,0.9819638999906601,True
+Ackley,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",6,1.5017465674514772,1.284381299992674,True
+Ackley,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",7,2.1200533615989525,1.3119199000066146,True
+Ackley,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",8,0.9313046018168305,1.2773364000022411,True
+Ackley,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",9,1.6462236331031126,1.2676256999984616,True
+Ackley,30,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=proyeksi",10,1.3404212878723176,1.1903151000005892,True
+Ackley,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",1,3.9968028886505635e-15,2.066715099994326,True
+Ackley,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",2,3.9968028886505635e-15,2.0266952000092715,True
+Ackley,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",3,3.9968028886505635e-15,2.062845799999195,True
+Ackley,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",4,3.9968028886505635e-15,2.070329499998479,True
+Ackley,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",5,7.549516567451064e-15,2.060677699992084,True
+Ackley,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",6,7.549516567451064e-15,1.998378699994646,True
+Ackley,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",7,3.9968028886505635e-15,1.9768083999952069,True
+Ackley,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",8,3.9968028886505635e-15,1.994427400000859,True
+Ackley,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",9,3.9968028886505635e-15,2.042633699995349,True
+Ackley,30,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=proyeksi, sinkron=True",10,3.9968028886505635e-15,2.0189030000037747,True
+"Persediaan (Q,r)",20,DE,"NP=50, F=0.6, CR=0.5, batas=pantul, kendala=Deb, sinkron=True",1,163340.51172083488,0.21987210000224877,True
+"Persediaan (Q,r)",20,DE,"NP=50, F=0.6, CR=0.5, batas=pantul, kendala=Deb, sinkron=True",2,163303.94492342765,0.2043992000108119,True
+"Persediaan (Q,r)",20,DE,"NP=50, F=0.6, CR=0.5, batas=pantul, kendala=Deb, sinkron=True",3,163220.38465665063,0.2034886000037659,True
+"Persediaan (Q,r)",20,DE,"NP=50, F=0.6, CR=0.5, batas=pantul, kendala=Deb, sinkron=True",4,163401.5133111166,0.2018480999977328,True
+"Persediaan (Q,r)",20,DE,"NP=50, F=0.6, CR=0.5, batas=pantul, kendala=Deb, sinkron=True",5,163378.12142142828,0.24955320000299253,True
+"Persediaan (Q,r)",20,DE,"NP=50, F=0.6, CR=0.5, batas=pantul, kendala=Deb, sinkron=True",6,163292.89666895068,0.21127070000511594,True
+"Persediaan (Q,r)",20,DE,"NP=50, F=0.6, CR=0.5, batas=pantul, kendala=Deb, sinkron=True",7,163324.93169313195,0.20241759999771602,True
+"Persediaan (Q,r)",20,DE,"NP=50, F=0.6, CR=0.5, batas=pantul, kendala=Deb, sinkron=True",8,163327.98227313353,0.20956309999746736,True
+"Persediaan (Q,r)",20,DE,"NP=50, F=0.6, CR=0.5, batas=pantul, kendala=Deb, sinkron=True",9,163351.51892234758,0.20307750000210945,True
+"Persediaan (Q,r)",20,DE,"NP=50, F=0.6, CR=0.5, batas=pantul, kendala=Deb, sinkron=True",10,163276.2638545225,0.2109476000041468,True
+"Persediaan (Q,r)",20,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=pantul, kendala=Deb",1,163428.8489174877,0.26542630000039935,True
+"Persediaan (Q,r)",20,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=pantul, kendala=Deb",2,163019.6288984767,0.26007420000678394,True
+"Persediaan (Q,r)",20,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=pantul, kendala=Deb",3,163205.60602407216,0.2690657000057399,True
+"Persediaan (Q,r)",20,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=pantul, kendala=Deb",4,163029.82012285068,0.25650850000965875,True
+"Persediaan (Q,r)",20,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=pantul, kendala=Deb",5,163034.15982892967,0.2515871000068728,True
+"Persediaan (Q,r)",20,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=pantul, kendala=Deb",6,163219.16597336356,0.25539769999159034,True
+"Persediaan (Q,r)",20,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=pantul, kendala=Deb",7,163055.0936148015,0.28287969999655616,True
+"Persediaan (Q,r)",20,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=pantul, kendala=Deb",8,163173.83804748236,0.2950572999980068,True
+"Persediaan (Q,r)",20,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=pantul, kendala=Deb",9,163064.77542608735,0.28506409999681637,True
+"Persediaan (Q,r)",20,PSO,"ukuran=30, w=0.7298, c1=c2=1.49618, batas=pantul, kendala=Deb",10,163302.88236686488,0.2864648000104353,True
+"Persediaan (Q,r)",20,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=pantul, kendala=Deb, sinkron=True",1,163094.61209523765,0.6234421999979531,True
+"Persediaan (Q,r)",20,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=pantul, kendala=Deb, sinkron=True",2,163178.26469209985,0.6461750000016764,True
+"Persediaan (Q,r)",20,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=pantul, kendala=Deb, sinkron=True",3,163074.55618415307,0.636601400008658,True
+"Persediaan (Q,r)",20,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=pantul, kendala=Deb, sinkron=True",4,163087.76634421077,0.5563160000019707,True
+"Persediaan (Q,r)",20,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=pantul, kendala=Deb, sinkron=True",5,163123.63756455542,0.5556992000056198,True
+"Persediaan (Q,r)",20,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=pantul, kendala=Deb, sinkron=True",6,163040.51339685364,0.5958194999984698,True
+"Persediaan (Q,r)",20,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=pantul, kendala=Deb, sinkron=True",7,163260.7501338397,0.5991833000007318,True
+"Persediaan (Q,r)",20,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=pantul, kendala=Deb, sinkron=True",8,163113.34248462052,0.5595954000018537,True
+"Persediaan (Q,r)",20,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=pantul, kendala=Deb, sinkron=True",9,163051.2772149499,0.5553111000044737,True
+"Persediaan (Q,r)",20,SPSRDEMMS,"NP_init=100, NP_best=6, p_max=4, tau_F=0.65, tau_CR=0.14, batas=pantul, kendala=Deb, sinkron=True",10,163114.068413341,0.5589686000021175,True
