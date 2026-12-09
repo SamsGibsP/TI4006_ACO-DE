@@ -37,6 +37,8 @@ Repositori untuk mata kuliah **TI 4006 Algoritma Optimisasi dan Metaheuristik**.
 4. **Tahap 4 — Modifikasi SPSRDEMMS**
    - Alasan teoretis, hasil, dan uji Wilcoxon terhadap DE dan PSO.
    - **RSM-CCD SPSRDEMMS** pada faktor $\tau_F \in [0{,}1; 0{,}9]$ dan $\tau_{CR} \in [0{,}05; 0{,}5]$, dibandingkan dengan setelan literatur ($\tau_F = 0{,}65$, $\tau_{CR} = 0{,}14$) pada seed 11–20.
+     - Responsnya adalah kecepatan konvergensi, yaitu $\log_{10}$ jumlah evaluasi sampai $f \le 10^{-8}$, karena kualitas akhir SPSRDEMMS sudah jenuh ($f \approx 0$) di semua titik desain.
+   - **Heatmap sensitivitas pelengkap** untuk 3 algoritma × 4 fungsi (termasuk Sphere & Ackley), dengan ANOVA per fungsi dan peringkat setelan terpilih di antara 9 konfigurasi. Setelan terpilih tidak diubah.
    - **Titik solusi akhir tiap algoritma pada kontur** (run ulang $n = 2$, 20.000 evaluasi, 10 seed).
    - **Laporan per iterasi**: statistik lintas seed dan uji Wilcoxon + p-value pada setiap iterasi (1 iterasi = 1 generasi DE = 50 evaluasi).
 5. **Tahap 5 — Kasus persediaan $(Q, r)$**
